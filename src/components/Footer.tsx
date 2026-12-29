@@ -74,7 +74,7 @@ export default function Footer() {
           </div>
 
           {/* Responsive Links + Center Medallion (2-col links + centered medallion on mobile; 3-col flanking on md+) */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-10 items-center my-10 sm:my-14 md:my-16">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-10 items-start md:items-center my-10 sm:my-14 md:my-16">
             {/* Left: PAGES */}
             <div className="flex flex-col items-start space-y-2 order-1">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper-muted mb-1.5">
@@ -152,7 +152,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal Bar directly on the #D2FF00 Acid-Lime Outer Frame */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-4 pb-16 sm:pb-0 px-2 text-center sm:text-left font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-olive">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-4 pb-28 sm:pb-0 px-2 text-center sm:text-left font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-olive">
           <p>
             <strong className="font-bold">© {new Date().getFullYear()} {profile.name}.</strong> All
             rights reserved.
