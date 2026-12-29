@@ -10,7 +10,6 @@ import {
   faqs,
   certificates,
   about,
-  skillLevels,
 } from "@/lib/data";
 
 // Helper for security check against prompt injection / secret exposure
@@ -64,21 +63,20 @@ Level: ${education.level}
 CGPA: ${education.cgpa}
 Role: ${education.role} — ${education.roleDetail}
 
-TECHNICAL SKILLS & PROFICIENCY:
+TECHNICAL SKILLS:
 Categories:
 ${Object.entries(skills)
   .map(([cat, list]) => `- ${cat}: ${list.join(", ")}`)
   .join("\n")}
-Top skill levels: ${skillLevels.map((s) => `${s.label} (${s.value}%)`).join(", ")}
 
 PROJECTS:
 ${projects
   .map(
     (p) => `
 Name: ${p.name}
-Status/Badge: ${p.badge}
+Status: ${p.status} (${p.category})
 Description: ${p.description}
-Problem solved / Case study: ${p.caseStudy}
+Case study: ${p.caseStudy}
 Tech Stack: ${p.stack.join(", ")}
 ${p.demo ? `Live Demo: ${p.demo}` : ""}
 ${p.github ? `GitHub Repository: ${p.github}` : ""}
@@ -116,7 +114,7 @@ function getFallbackResponse(message: string): { response: string; action?: stri
   ) {
     return {
       response:
-        "I’m MattieTech AI, the AI assistant for Matthew Aliu’s portfolio. Matthew is a 100-level Software Engineering student at Confluence University of Science and Technology (CUSTECH) with a 4.88 CGPA. He specializes in Full-Stack Web Development, AI Application Development, and modern web systems.\n\n[NAVIGATE:#about]",
+        "I’m MattieTech AI, the AI assistant for Matthew Aliu’s portfolio. Matthew is a 200-level Software Engineering student at Confluence University of Science and Technology (CUSTECH) with a 4.85/5.00 CGPA. He specializes in full-stack web development, agentic engineering, and AI-powered applications.\n\n[NAVIGATE:#about]",
       action: "#about",
     };
   }
@@ -128,7 +126,7 @@ function getFallbackResponse(message: string): { response: string; action?: stri
   ) {
     const proj = projects.find((p) => p.name === "CampusTutor AI");
     return {
-      response: `**CampusTutor AI** is an AI-powered study assistant built by Matthew Aliu for university students.\n\n• **What it does**: Allows students to upload lecture documents and get instant AI summaries, explanations, and revision questions.\n• **Problem it solves**: Helps students condense dense lecture PDFs during exam season.\n• **Tech Stack**: Next.js, Supabase, Google Gemini API, TypeScript, Tailwind CSS.\n• **Live Usage**: 91+ active users, 98+ documents processed, 157+ AI generations.\n\n[Live Demo](${proj?.demo}) | [GitHub Repository](${proj?.github})\n\n[NAVIGATE:#projects]`,
+      response: `**CampusTutor AI** is an AI-powered study assistant built by Matthew Aliu for university students.\n\n• **What it does**: Transforms uploaded PDF lecture notes into summaries, explanations, revision questions, and flashcards.\n• **Tech Stack**: Node.js, Express, Supabase, Google Gemini API, HTML5, CSS3, JavaScript.\n\n[Live Demo](${proj?.demo}) | [GitHub Repository](${proj?.github})\n\n[NAVIGATE:#projects]`,
       action: "#projects",
     };
   }
@@ -172,7 +170,7 @@ function getFallbackResponse(message: string): { response: string; action?: stri
     query.includes("portfolio")
   ) {
     return {
-      response: `Matthew has built several impactful web and AI products:\n\n1. **CampusTutor AI**: AI-powered lecture document study tool for Nigerian uni students.\n2. **CodeQuest AI**: 113-file gamified coding platform with Monaco editor & 3D scenes.\n3. **FCI Student Guide**: Academic portal for CUSTECH Faculty of Computing & Informatics.\n4. **ProGrade**: Academic GPA/CGPA calculation tool.\n5. **MattieTech Portfolio**: This production-grade Next.js portfolio.\n\n[NAVIGATE:#projects]`,
+      response: `Matthew has built several impactful web and AI products:\n\n1. **Okene HealthConnect**: Primary Healthcare Service Delivery System (Next.js 16 + Django 5.2).\n2. **CampusTutor AI**: AI lecture document study tool for university students.\n3. **Osara Marketplace**: Verified CUSTECH campus marketplace & housing hub.\n4. **CUSTECH FCI Portal**: Academic portal for CUSTECH Faculty of Computing & Informatics.\n5. **ORYQEN** & **CodeQuest AI**: AI & agentic education platforms.\n\n[NAVIGATE:#projects]`,
       action: "#projects",
     };
   }
@@ -213,7 +211,7 @@ function getFallbackResponse(message: string): { response: string; action?: stri
     query.includes("employ")
   ) {
     return {
-      response: `Matthew is a high-performing Software Engineering student (4.88/5.00 CGPA) who focuses on shipping practical, production-ready applications. Rather than learning tools in isolation, he builds and deploys real systems like CampusTutor AI and CodeQuest AI. He is open to software engineering internships, junior developer roles, and freelance collaborations.\n\n[NAVIGATE:#contact]`,
+      response: `Matthew is a high-performing Software Engineering student (4.85/5.00 CGPA, 200 Level) who focuses on shipping practical applications and combining engineering with agentic AI workflows. He is open to software engineering and AI engineering internships.\n\n[NAVIGATE:#contact]`,
       action: "#contact",
     };
   }
@@ -239,7 +237,7 @@ function getFallbackResponse(message: string): { response: string; action?: stri
     query.includes("university")
   ) {
     return {
-      response: `Matthew is currently a **100 Level Software Engineering student** at **Confluence University of Science and Technology (CUSTECH)** in Osara, Kogi State, Nigeria. He holds a **4.88 / 5.00 CGPA** and serves as Course Representative for SWE142.\n\n[NAVIGATE:#about]`,
+      response: `Matthew is currently a **200 Level Software Engineering student** at **Confluence University of Science and Technology (CUSTECH)** in Osara, Kogi State, Nigeria, holding a **4.85 / 5.00 CGPA** (First Class Honours track) and serving as Assistant Course Representative and NACOS Director of Publicity & Media.\n\n[NAVIGATE:#about]`,
       action: "#about",
     };
   }

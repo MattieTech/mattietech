@@ -1,14 +1,15 @@
 export const profile = {
   name: "Matthew Aliu",
   brand: "MattieTech",
-  title: "Software Engineering Student",
-  location: "Lokoja, Kogi State, Nigeria",
-  status: "Open to internships, freelance work and graduate software engineering roles.",
-  statusShort: "open to internships & freelance work",
-  quote: "Building solutions that solve real-world problems.",
+  title: "Software Engineer / Agentic Engineer / AI Builder",
+  roleLine: "200L Software Engineering, CUSTECH",
+  location: "Osara, Kogi State, Nigeria",
+  status: "Open to software engineering internships, AI roles, and collaborative builds.",
+  statusShort: "open to internships & AI roles",
+  quote: "Engineering software with agentic AI workflows.",
   email: "matthewaliu001@gmail.com",
   github: "https://github.com/MattieTech",
-  linkedin: "https://linkedin.com/in/mattietech",
+  linkedin: "https://ng.linkedin.com/in/matthew-aliu-74a025425",
   instagram: "https://www.instagram.com/mattietechdev",
   tiktok: "https://www.tiktok.com/@mattietech",
   twitter: "https://x.com/mattie_tech",
@@ -20,210 +21,521 @@ export const profile = {
   resumeHref: "/resume/matthew-aliu-resume.pdf",
 };
 
-export const heroStats = [
-  { value: "4+", label: "Shipped products" },
-  { value: "113", label: "Files in CodeQuest AI" },
-  { value: "100+", label: "Days of #100DaysOfCode" },
-  { value: "6", label: "Platforms documenting the build" },
+export const heroTelemetry = [
+  { label: "CGPA", value: "4.85 / 5.00", sub: "200L First Class Track" },
+  { label: "GITHUB", value: "14 Repos", sub: "github.com/MattieTech" },
+  { label: "COMMITS", value: "409+", sub: "Last year activity" },
+  { label: "SHIPPED", value: "10 Live Apps", sub: "Production web & AI" },
 ];
-
-export const services = [
-  {
-    title: "Web development",
-    description:
-      "Landing pages, business websites, and web apps built with React, Next.js, and Tailwind — fast, responsive, and easy to maintain.",
-  },
-  {
-    title: "AI-powered tools",
-    description:
-      "Custom tools that put LLMs to work on a specific problem — study aids, content generation, internal assistants.",
-  },
-  {
-    title: "Campus & student tools",
-    description:
-      "GPA/CGPA calculators, course guides, and student-facing portals built from first-hand understanding of the need.",
-  },
-  {
-    title: "E-commerce setup",
-    description:
-      "WordPress/WooCommerce storefronts for small businesses selling physical goods — including gadgets and accessories.",
-  },
-  {
-    title: "Brand-in-public strategy",
-    description:
-      "Guidance on turning your build process into content — platform-specific captions, cadence, and consistency.",
-  },
-];
-
-export const faqs = [
-  {
-    question: "Are you available for internships or freelance work?",
-    answer:
-      "Yes — I'm actively open to internships, remote junior roles, and freelance web projects, alongside my studies.",
-  },
-  {
-    question: "What's your usual tech stack for freelance projects?",
-    answer:
-      "Usually React or Next.js with Tailwind CSS on the frontend, and Node.js/Express or Supabase on the backend — but I'll match the stack to the project, including WordPress/WooCommerce for e-commerce.",
-  },
-  {
-    question: "Where are you based, and what time zone do you work in?",
-    answer: `Based in ${profile.location} — West Africa Time (UTC+1). Comfortable working async with clients in other time zones.`,
-  },
-  {
-    question: "Can I follow along with what you're building?",
-    answer:
-      "Yes — I document the whole build process publicly under #100DaysOfCode and #MattieTech across Instagram, TikTok, Threads, YouTube Shorts, Facebook and X.",
-  },
-];
-
-export const followPlatforms = [
-  { label: "Instagram Reels", href: "https://www.instagram.com/mattietechdev" },
-  { label: "TikTok", href: "https://www.tiktok.com/@mattietech" },
-  { label: "Threads", href: "https://threads.net/@mattietechdev" },
-  { label: "YouTube Shorts", href: "https://www.youtube.com/@Mattie_Tech" },
-  { label: "Facebook", href: "https://facebook.com/profile.php?id=61577319774801" },
-  { label: "X", href: "https://x.com/mattie_tech" },
-];
-
 
 export const headlines = [
-  "I build software.",
-  "I solve real problems.",
-  "I create modern web experiences.",
-  "I design scalable systems.",
-  "I build AI-powered products.",
+  "I engineer software systems.",
+  "I build with agentic AI workflows.",
+  "I solve real-world problems.",
+  "I ship full-stack web products.",
 ];
 
 export const about = {
   paragraphs: [
-    "I'm a Software Engineering student at Confluence University of Science and Technology, currently ranked at the top of my class with a 4.88/5.00 CGPA, and I build products that solve real problems for real people.",
-    "My work spans frontend engineering, backend systems, UI/UX and AI-powered applications — from a document-intelligence assistant used by dozens of students, to internal tools for my own department. I care as much about how something feels to use as I do about how it's built.",
-    "I learn in public. Since starting this journey I've documented almost every line of progress across Facebook, Threads, X, TikTok, Instagram and YouTube under #100DaysOfCode and #MattieTech — partly for accountability, mostly because I think the process is as useful to share as the outcome.",
-    "Software, to me, is a discipline of trade-offs: performance against readability, speed against correctness, simplicity against flexibility. I'm still early in my career, but I already know I want to spend it building things that are both technically sound and genuinely pleasant to use.",
+    "200-level Software Engineering student at CUSTECH (4.85/5.00 CGPA), combining full-stack development with agentic AI workflows to ship practical web systems.",
+    "Backed by ~5 years of frontline telecom and payment experience with Airtel and SmartCash (SPB), plus student leadership as NACOS Publicity & Media Director and Assistant Course Rep.",
   ],
   focus: [
-    { label: "Currently", value: "Full-stack development, AI-powered tooling" },
-    { label: "Learning", value: "System design, AI engineering, cybersecurity fundamentals" },
-    { label: "Method", value: "Learn in public — build, ship, document, repeat" },
+    { label: "Engineering", value: "Next.js, React, Django, FastAPI, PostgreSQL" },
+    { label: "Agentic AI", value: "LLM apps, RAG/FAISS, AI coding workflows" },
+    { label: "Leadership", value: "NACOS Publicity Director / Assistant Course Rep" },
   ],
 };
+
+export const currentEngagement = [
+  {
+    title: "Software Engineering (200L)",
+    org: "CUSTECH, Osara",
+    badge: "4.85 CGPA",
+    description: "First Class track and Assistant Course Representative.",
+  },
+  {
+    title: "Agentic AI Building",
+    org: "MattieTech",
+    badge: "Active",
+    description: "Shipping full-stack apps with Gemini, Antigravity, Claude Code, and Copilot.",
+  },
+  {
+    title: "Director of Publicity & Media",
+    org: "NACOS CUSTECH",
+    badge: "First Exco",
+    description: "Leading communications, media, and digital presence for the chapter.",
+  },
+];
 
 export const education = {
   school: "Confluence University of Science and Technology (CUSTECH)",
   campus: "Osara, Kogi State, Nigeria",
   program: "B.Sc. Software Engineering",
-  level: "100 Level",
-  cgpa: "4.88 / 5.00",
-  role: "Course Representative, SWE142",
-  roleDetail: "Manage academic records and coordination for 100+ students in the department.",
+  level: "200 Level",
+  cgpa: "4.85 / 5.00",
+  standing: "First Class Track",
+  role: "Assistant Course Representative",
+  roleDetail: "Departmental coordination and student communication.",
 };
 
-export const skills = {
-  Frontend: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
-  Backend: ["Node.js", "Express", "REST APIs"],
-  Database: ["PostgreSQL", "Supabase", "MongoDB"],
-  Tools: ["Git", "GitHub", "VS Code", "Figma", "Vercel"],
-  Learning: ["System Design", "AI Engineering", "Cybersecurity"],
+export type SkillItem = {
+  name: string;
+  tier: "active" | "developing";
 };
 
-export const skillLevels = [
-  { label: "JavaScript / TypeScript", value: 88 },
-  { label: "Supabase / PostgreSQL", value: 75 },
-  { label: "React & Next.js", value: 90 },
-  { label: "Payments — Stripe / Paystack", value: 55 },
-  { label: "Tailwind CSS / UI engineering", value: 85 },
-  { label: "Applied AI (Gemini / LLM APIs)", value: 65 },
-  { label: "Node.js / Express", value: 70 },
-  { label: "Motion — Framer Motion", value: 60 },
+export type SkillCategory = {
+  category: string;
+  subtitle: string;
+  items: SkillItem[];
+};
+
+export const skillCategories: SkillCategory[] = [
+  {
+    category: "Programming & Development",
+    subtitle: "Languages, frontend & backend APIs",
+    items: [
+      { name: "Python", tier: "active" },
+      { name: "JavaScript", tier: "active" },
+      { name: "TypeScript", tier: "active" },
+      { name: "HTML5 & CSS3", tier: "active" },
+      { name: "React.js", tier: "active" },
+      { name: "Next.js", tier: "active" },
+      { name: "Tailwind CSS", tier: "active" },
+      { name: "Node.js / Express", tier: "active" },
+      { name: "REST APIs", tier: "active" },
+      { name: "Django", tier: "developing" },
+      { name: "Django REST Framework", tier: "developing" },
+    ],
+  },
+  {
+    category: "Databases & Backend",
+    subtitle: "Data modeling, auth & integrations",
+    items: [
+      { name: "PostgreSQL", tier: "active" },
+      { name: "Supabase", tier: "active" },
+      { name: "SQLite", tier: "active" },
+      { name: "Database Design", tier: "active" },
+      { name: "Auth & Authorisation", tier: "active" },
+      { name: "API Integration", tier: "active" },
+      { name: "RBAC Security", tier: "developing" },
+    ],
+  },
+  {
+    category: "AI & Agentic Engineering",
+    subtitle: "LLM products & AI-assisted workflows",
+    items: [
+      { name: "Agentic Engineering", tier: "active" },
+      { name: "AI-Assisted Development", tier: "active" },
+      { name: "Prompt Engineering", tier: "active" },
+      { name: "Gemini API Integration", tier: "active" },
+      { name: "AI Debugging & Optimisation", tier: "active" },
+      { name: "AI Coding Agents", tier: "active" },
+      { name: "RAG & FAISS", tier: "developing" },
+    ],
+  },
+  {
+    category: "Tools & Platforms",
+    subtitle: "Version control, deploy & media",
+    items: [
+      { name: "Git & GitHub", tier: "active" },
+      { name: "Vercel", tier: "active" },
+      { name: "Firebase", tier: "active" },
+      { name: "Google Gemini", tier: "active" },
+      { name: "Google Antigravity", tier: "active" },
+      { name: "GitHub Copilot", tier: "active" },
+      { name: "Claude Code", tier: "active" },
+      { name: "Canva", tier: "active" },
+      { name: "Capacitor (Android)", tier: "developing" },
+    ],
+  },
 ];
 
+export const skills: Record<string, string[]> = Object.fromEntries(
+  skillCategories.map((cat) => [cat.category, cat.items.map((i) => i.name)])
+);
+
+export type ProjectCategory = "AI & Agents" | "Full-Stack" | "Civic & Campus" | "Web & Tools";
+
 export type Project = {
+  id: string;
   name: string;
-  badge: string;
+  acronym: string;
+  category: ProjectCategory;
+  status: "Live" | "Active Build" | "In Development" | "Shipped";
+  year: string;
   description: string;
   caseStudy: string;
+  features: string[];
+  plannedFeatures?: string[];
   stack: string[];
   github?: string;
   demo?: string;
-  demoLabel?: string;
-  featured?: boolean;
-  accent: "cyan" | "indigo" | "violet" | "teal";
   preview?: string;
+  repoNote?: string;
+  accent: "cyan" | "indigo" | "violet" | "teal";
 };
 
 export const projects: Project[] = [
   {
-    name: "CampusTutor AI",
-    badge: "Live",
+    id: "okene-healthconnect",
+    name: "Okene HealthConnect",
+    acronym: "OKENE",
+    category: "Civic & Campus",
+    status: "Active Build",
+    year: "2026",
     description:
-      "An AI-powered study assistant built for Nigerian university students. Upload a lecture document and it generates clean summaries, explanations and revision questions in seconds.",
+      "Primary Healthcare Service Delivery System for Okene LGA with 10-role RBAC, clinical workflows, and telehealth.",
     caseStudy:
-      "Built to solve a real problem I saw every exam season: students drowning in dense lecture PDFs with no time to condense them. CampusTutor AI now has 91 active users, has processed 98 documents, and has produced 157 AI generations — real usage, not a demo.",
-    stack: ["Next.js", "Supabase", "Google Gemini API", "TypeScript", "Tailwind CSS"],
-    github: "https://github.com/MattieTech/campustutor-final",
-    demo: "https://campustutor-ai.vercel.app",
-    demoLabel: "Live demo",
-    featured: true,
+      "Next.js 16 frontend paired with a 17-app Django 5.2 + DRF backend, OpenAPI docs, Argon2id auth, and SHA-256 hash-chained audit logs.",
+    features: [
+      "10-role facility-scoped RBAC across patients and clinicians",
+      "Maternal, child health, and chronic care workspaces",
+      "Telehealth workspace, voice notes, and PWA offline sync",
+    ],
+    plannedFeatures: ["English & Ebira localization and live audio/video calls"],
+    stack: ["Next.js 16", "TypeScript", "Django 5.2", "DRF", "PostgreSQL", "PWA"],
+    github: "https://github.com/MattieTech/okene-healthconnect",
+    demo: "https://okenehealthconnect.vercel.app",
+    preview: "/images/projects/okene-healthconnect.png",
+    accent: "teal",
+  },
+  {
+    id: "digital-transcript",
+    name: "VeriTranscript",
+    acronym: "TRNSCR",
+    category: "Full-Stack",
+    status: "Live",
+    year: "2026",
+    description:
+      "Tamper-proof digital academic transcript and verification portal using cryptographic signatures, verification codes, QR codes, and PDF verification.",
+    caseStudy:
+      "Deployed university verification platform enabling instant transcript authenticity checks via verification code, QR scan, or PDF upload.",
+    features: [
+      "Instant transcript authenticity check via code, QR, or PDF",
+      "Student transcript requests and registrar approval workflows",
+      "Tamper-evident digital signatures and verifiable PDF generation",
+    ],
+    stack: ["React.js", "Django REST Framework", "PostgreSQL", "QR Verification", "Railway"],
+    demo: "https://digitaltranscriptsystem.up.railway.app/",
+    preview: "/images/projects/digital-transcript.png",
     accent: "cyan",
-    preview: "/images/projects/campustutor-ai.webp",
   },
   {
-    name: "CodeQuest AI",
-    badge: "Flagship",
+    id: "custech-attendance",
+    name: "CUSTECH Attendance System",
+    acronym: "ATTND",
+    category: "Civic & Campus",
+    status: "Live",
+    year: "2026",
     description:
-      "A gamified, AI-powered coding education platform — a 113-file production-ready build with quests, progress tracking, and an AI tutor guiding learners through real coding challenges.",
+      "Digital attendance and academic presence management portal for CUSTECH with student and staff access, QR verification, and role-based workflows.",
     caseStudy:
-      "My most ambitious build to date: an in-browser Monaco editor, AI-generated challenges, 3D reward scenes and integrated payments, architected as a genuine production system rather than a tutorial project.",
-    stack: ["Next.js 15", "Express", "Supabase", "Gemini API", "Monaco Editor", "React Three Fiber", "Stripe / Paystack"],
-    github: "https://github.com/MattieTech/codequest",
-    demoLabel: "Request early access",
-    featured: true,
+      "Built for CUSTECH Osara lecture accreditation across students, lecturers, and departmental administrators with institutional security policies.",
+    features: [
+      "Dedicated Student Portal and Staff & Academic Portal authentication",
+      "QR-based, manual code, and role-based attendance verification",
+      "Attendance records, reporting, and institutional audit workflows",
+    ],
+    stack: ["Next.js", "TypeScript", "QR Verification", "RBAC", "Web App"],
+    demo: "https://attendancecustech.vercel.app/",
+    preview: "/images/projects/custech-attendance.png",
     accent: "indigo",
-    preview: "/images/projects/codequest-ai.webp",
   },
   {
-    name: "FCI Student Guide",
-    badge: "Shipped",
+    id: "oryqen",
+    name: "ORYQEN",
+    acronym: "ORYQEN",
+    category: "AI & Agents",
+    status: "Live",
+    year: "2026",
     description:
-      "A multi-page portal for CUSTECH's Faculty of Computing and Informatics, giving students a single place to find course information, departmental resources and guidance.",
+      "Online and offline dual-workspace AI assistant and tutor built with FastAPI, FAISS vector search, and Android Capacitor.",
     caseStudy:
-      "Started as a simple HTML/CSS site to help my own faculty find scattered information, then grew into a maintained multi-page portal used across multiple sessions.",
-    stack: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/MattieTech/FCI-Student-guild",
-    demo: "https://fci-student-guild.vercel.app",
-    demoLabel: "Live demo",
-    featured: true,
+      "Python FastAPI backend with PDF vector indexing, local offline fallback, SQLite/Supabase sync, and GitHub Actions APK builds.",
+    features: [
+      "General AI and Socratic AI Tutor workspaces",
+      "PDF library indexing with FAISS vector retrieval",
+      "Capacitor Android packaging and offline/online intelligence toggle",
+    ],
+    stack: ["Python", "FastAPI", "FAISS", "SQLite", "Supabase", "Capacitor"],
+    github: "https://github.com/MattieTech/oryqen",
+    demo: "https://oryqen.onrender.com/",
+    preview: "/images/projects/oryqen.png",
+    accent: "indigo",
+  },
+  {
+    id: "custech-marketplace",
+    name: "Osara Marketplace",
+    acronym: "OSARA",
+    category: "Full-Stack",
+    status: "Live",
+    year: "2026",
+    description:
+      "Verified campus marketplace, hostel housing finder, and service hub for the CUSTECH community.",
+    caseStudy:
+      "Built with Next.js 16 and Supabase featuring ScamCheck, roommate matching, direct chat, disputes, and admin moderation.",
+    features: [
+      "Product listings, services, deals, and free-items board",
+      "Hostel accommodation and roommate finder",
+      "ScamCheck tool, messaging, Resend alerts, and PWA",
+    ],
+    stack: ["Next.js 16", "TypeScript", "Supabase", "Framer Motion", "Resend"],
+    github: "https://github.com/MattieTech/custech-marketplace",
+    demo: "https://custechmarketplace.vercel.app",
+    preview: "/images/projects/custech-marketplace.png",
+    accent: "teal",
+  },
+  {
+    id: "custechfci",
+    name: "CUSTECH FCI Portal",
+    acronym: "FCI-V2",
+    category: "Civic & Campus",
+    status: "Live",
+    year: "2026",
+    description:
+      "Faculty of Computing & Informatics portal with AI Tutor, CBT practice, CGPA calculator, and course rep directory.",
+    caseStudy:
+      "Next.js 14 + Supabase rebuild of the original static guide with admin panels for course reps and faculty officers.",
+    features: [
+      "FCI AI Tutor, CBT simulator, and CGPA calculator",
+      "Timetables, materials vault, and 100L to 400L rep directory",
+      "Grievance portal, lost-and-found, and Web Push alerts",
+    ],
+    stack: ["Next.js 14", "TypeScript", "Supabase", "Tailwind CSS", "Web Push"],
+    github: "https://github.com/MattieTech/custechfci",
+    demo: "https://custechfci.vercel.app",
+    preview: "/images/projects/custechfci.png",
     accent: "violet",
-    preview: "/images/projects/fci-student-guide.webp",
   },
   {
-    name: "ProGrade",
-    badge: "Shipped",
+    id: "campustutor-ai",
+    name: "CampusTutor AI",
+    acronym: "CMPTTR",
+    category: "AI & Agents",
+    status: "Live",
+    year: "2026",
     description:
-      "A clean, fast GPA and CGPA calculator built for university students, branded under MattieTech — one of my earliest shipped tools and still in active use.",
+      "AI study platform that turns uploaded PDF lecture notes into summaries, explanations, questions, and flashcards.",
     caseStudy:
-      "One of my first real products. Simple by design, but it taught me the fundamentals of shipping something other people actually rely on.",
-    stack: ["JavaScript", "HTML", "CSS"],
+      "Express backend with Supabase Auth/PostgreSQL and Google Gemini API, caching generated study materials per document.",
+    features: [
+      "Server-side PDF parsing and Gemini study generation",
+      "Flashcards, concept breakdowns, and exam questions",
+      "Supabase auth and cached document history",
+    ],
+    stack: ["Node.js", "Express", "Supabase", "Gemini API", "JavaScript"],
+    github: "https://github.com/MattieTech/campustutor-ai",
+    demo: "https://campustutor-ai.vercel.app",
+    preview: "/images/projects/campustutor-ai.png",
+    accent: "cyan",
+  },
+  {
+    id: "codequest",
+    name: "CodeQuest AI",
+    acronym: "CDQST",
+    category: "AI & Agents",
+    status: "In Development",
+    year: "2026",
+    description:
+      "Gamified coding platform with an in-browser Monaco editor, Gemini AI tutor sidebar, and XP progression.",
+    caseStudy:
+      "122-file Next.js 15 + Express monorepo with interactive lesson workspaces, Zustand gamification stores, and 3D hero visuals.",
+    features: [
+      "Split-pane Monaco editor and output console",
+      "Gemini AI tutor sidebar and XP/streak system",
+      "Express API with Supabase auth and Resend email",
+    ],
+    stack: ["Next.js 15", "TypeScript", "Express", "Supabase", "Monaco", "Gemini API"],
+    github: "https://github.com/MattieTech/codequest",
+    repoNote: "Source repository on GitHub; not yet publicly deployed.",
+    accent: "indigo",
+  },
+  {
+    id: "prograde",
+    name: "ProGrade",
+    acronym: "PRGRD",
+    category: "Web & Tools",
+    status: "Live",
+    year: "2026",
+    description:
+      "Fast 5.00-scale GPA and CGPA calculator for university students with charts and dark mode.",
+    caseStudy: "Early shipped utility focused on instant mobile calculation and clean visuals.",
+    features: [
+      "Real-time semester GPA and cumulative CGPA",
+      "Interactive charts and dark/light themes",
+    ],
+    stack: ["HTML5", "CSS3", "JavaScript"],
     github: "https://github.com/MattieTech/ProGradeByMattieTech",
     demo: "https://prograde-mattietech.vercel.app",
-    demoLabel: "Live demo",
+    preview: "/images/projects/prograde.png",
     accent: "teal",
-    preview: "/images/projects/prograde.webp",
   },
   {
-    name: "MattieTech Portfolio",
-    badge: "Live",
+    id: "fci-student-guide-v1",
+    name: "FCI Student Guide (v1)",
+    acronym: "FCI-V1",
+    category: "Civic & Campus",
+    status: "Shipped",
+    year: "2026",
     description:
-      "This site — a production-grade personal portfolio with a custom design system, dark/light theming, an interactive terminal and full accessibility and performance passes.",
-    caseStudy:
-      "Rebuilt from scratch with a deliberate design system rather than a template — every section, animation and interaction chosen to reflect how I actually work.",
-    stack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    github: "https://github.com/MattieTech/mattietech",
-    demo: "https://mattietech-portfolio.web.app",
-    demoLabel: "Live demo",
+      "Foundational static multi-page student portal for CUSTECH FCI departments and contacts.",
+    caseStudy: "Lightweight HTML/CSS/JS portal that evolved into the full Next.js v2 platform.",
+    features: [
+      "Departmental pages and level contact directories",
+      "Zero-dependency static deployment on Vercel",
+    ],
+    stack: ["HTML5", "CSS3", "JavaScript"],
+    github: "https://github.com/MattieTech/FCI-Student-guild",
+    demo: "https://fci-student-guild.vercel.app",
+    preview: "/images/projects/fci-student-guide.png",
+    accent: "violet",
+  },
+  {
+    id: "mattie-web",
+    name: "MattieTech Web Design",
+    acronym: "MTWEB",
+    category: "Web & Tools",
+    status: "Shipped",
+    year: "2026",
+    description:
+      "Responsive web design showcase presenting services, pricing, and clean front-end layouts.",
+    caseStudy: "Early brand site built with semantic HTML, CSS, and interactive JavaScript.",
+    features: [
+      "Responsive multi-page layout and service showcase",
+      "Clean quote request and navigation flows",
+    ],
+    stack: ["HTML5", "CSS3", "JavaScript"],
+    github: "https://github.com/MattieTech/mattie-web",
+    demo: "https://mattie-web.vercel.app",
+    preview: "/images/projects/mattie-web.png",
     accent: "cyan",
-    preview: "/images/projects/mattietech-portfolio.webp",
+  },
+];
+
+export type ExperienceItem = {
+  role: string;
+  organization: string;
+  period: string;
+  type: "Previous Experience" | "Leadership" | "Hackathon";
+  summary: string;
+  highlights: string[];
+};
+
+export const experiences: ExperienceItem[] = [
+  {
+    role: "Sales Representative / Merchant",
+    organization: "Airtel Telecommunications Network",
+    period: "Previous (~5 Years, exact dates unconfirmed)",
+    type: "Previous Experience",
+    summary: "Frontline telecom sales, customer onboarding, and service issue resolution.",
+    highlights: [
+      "Sold and promoted Airtel products while managing customer acquisition and retention.",
+      "Resolved network and service enquiries, building sales and negotiation skills.",
+    ],
+  },
+  {
+    role: "Financial Services Exposure",
+    organization: "SmartCash Payment Service Bank (SPB)",
+    period: "Previous (Airtel Subsidiary)",
+    type: "Previous Experience",
+    summary: "Customer support for mobile financial services under Airtel's payment bank.",
+    highlights: [
+      "Guided customers through SmartCash onboarding and everyday payment enquiries.",
+      "Built accuracy, trust, and clear communication in financial operations.",
+    ],
+  },
+];
+
+export const leadershipRoles: ExperienceItem[] = [
+  {
+    role: "Director of Publicity and Media",
+    organization: "NACOS CUSTECH Chapter (First Exco Set)",
+    period: "Current",
+    type: "Leadership",
+    summary: "Leading publicity, media management, and digital presence for the inaugural exco.",
+    highlights: [
+      "Coordinating official announcements, event publicity, and student engagement.",
+      "Building the chapter's public image across campus and digital channels.",
+    ],
+  },
+  {
+    role: "Assistant Course Representative",
+    organization: "Software Engineering, CUSTECH",
+    period: "Current",
+    type: "Leadership",
+    summary: "Supporting student coordination and lecturer-to-class communication.",
+    highlights: [
+      "Managing academic updates, scheduling, and peer collaboration.",
+    ],
+  },
+  {
+    role: "Participant",
+    organization: "Kogi Innovation Hackathon",
+    period: "Hackathon",
+    type: "Hackathon",
+    summary: "Collaborated on tech-driven problem solving in a regional hackathon.",
+    highlights: [
+      "Applied rapid prototyping, teamwork, and pitching under time constraints.",
+    ],
+  },
+];
+
+export const collaborationPillars = [
+  {
+    title: "Git & GitHub Hygiene",
+    detail: "Clean commit histories and transparent documentation across 14 public repos.",
+  },
+  {
+    title: "Cross-Functional Sync",
+    detail: "Bridging technical and non-technical work via NACOS media and customer roles.",
+  },
+  {
+    title: "Agentic Team Velocity",
+    detail: "Accelerating planning, debugging, and reviews with AI coding agents.",
+  },
+  {
+    title: "User-Driven Iteration",
+    detail: "Turning direct student and customer feedback into shipped improvements.",
+  },
+];
+
+export const achievements = [
+  {
+    metric: "4.85 / 5.00",
+    title: "First Class Standing",
+    subtitle: "200L Software Engineering, CUSTECH",
+    detail: "Top academic performance while shipping real software and leading students.",
+  },
+  {
+    metric: "FIRST EXCO",
+    title: "NACOS Publicity Director",
+    subtitle: "CUSTECH Chapter",
+    detail: "Pioneering executive set leading media, publicity, and digital presence.",
+  },
+  {
+    metric: "COURSE REP",
+    title: "Assistant Course Rep",
+    subtitle: "Software Engineering Dept",
+    detail: "Coordinating communication and academic support across peers.",
+  },
+  {
+    metric: "HACKATHON",
+    title: "Kogi Innovation Hackathon",
+    subtitle: "Regional Participant",
+    detail: "Collaborative problem solving and rapid product execution.",
+  },
+  {
+    metric: "10 LIVE APPS",
+    title: "Shipped Production Builds",
+    subtitle: "14 Public Repos / 409+ Commits",
+    detail: "Deployed tools across education, campus commerce, verification, and healthcare.",
+  },
+  {
+    metric: "3 VERIFIED",
+    title: "Technical Certifications",
+    subtitle: "freeCodeCamp & HackerRank",
+    detail: "Verified JavaScript and CSS engineering credentials.",
   },
 ];
 
@@ -239,104 +551,184 @@ export type Certificate = {
 
 export const certificates: Certificate[] = [
   {
-    name: "CSS Basics Certification",
-    provider: "HackerRank",
-    badge: "HR",
-    id: "fbb421ee...",
-    status: "Verified Credential",
-    url: "https://www.hackerrank.com/certificates/fbb421ee03ec",
-    skills: ["CSS Grid & Flexbox", "Responsive Design", "Selectors & Specificity"],
+    name: "JavaScript Developer Certification",
+    provider: "freeCodeCamp",
+    badge: "FCC",
+    id: "javascript-v9",
+    status: "Verified",
+    url: "https://www.freecodecamp.org/certification/mattie_tech/javascript-v9",
+    skills: ["Algorithms", "OOP", "Functional JS"],
   },
   {
     name: "JavaScript Basics Certification",
     provider: "HackerRank",
     badge: "HR",
-    id: "5ac96aba...",
-    status: "Verified Credential",
+    id: "5ac96aba4539",
+    status: "Verified",
     url: "https://www.hackerrank.com/certificates/5ac96aba4539",
-    skills: ["ES6+ Data Structures", "Functions & Scope", "Asynchronous JavaScript"],
+    skills: ["ES6+", "Functions", "Async JS"],
   },
   {
-    name: "JavaScript Developer Certification",
-    provider: "freeCodeCamp",
-    badge: "FCC",
-    id: "javascript-v9...",
-    status: "Verified Credential",
-    url: "https://www.freecodecamp.org/certification/mattie_tech/javascript-v9",
-    skills: ["Algorithms & Problem Solving", "Object-Oriented Programming", "Functional Programming"],
+    name: "CSS Basics Certification",
+    provider: "HackerRank",
+    badge: "HR",
+    id: "fbb421ee03ec",
+    status: "Verified",
+    url: "https://www.hackerrank.com/certificates/fbb421ee03ec",
+    skills: ["Grid & Flexbox", "Responsive UI"],
   },
 ];
 
 export type Milestone = {
   period: string;
+  category: "Experience" | "Education" | "Engineering" | "Leadership";
   title: string;
   description: string;
 };
 
 export const timeline: Milestone[] = [
   {
-    period: "Origin",
-    title: "First lines of code — on a phone",
+    period: "Previous (~5 Yrs)",
+    category: "Experience",
+    title: "Airtel Sales Rep / Merchant & SmartCash (SPB)",
     description:
-      "Started learning web development from a mobile device, working through HTML and CSS fundamentals and building the first authentication UI mockups.",
+      "Frontline telecom sales, customer service, and payment support across Airtel and SmartCash.",
   },
   {
-    period: "Foundations",
-    title: "HTML, CSS & JavaScript",
+    period: "Academic",
+    category: "Education",
+    title: "Software Engineering @ CUSTECH (4.85 CGPA)",
     description:
-      "Built ProGrade, a GPA/CGPA calculator, and the first version of the FCI Student Guide — moving from tutorials to shipping tools other students actually used.",
+      "Advancing to 200 Level on a First Class Honours track in Software Engineering.",
   },
   {
-    period: "Leveling up",
-    title: "React, Next.js & real products",
+    period: "Apr to Aug 2026",
+    category: "Engineering",
+    title: "First Shipped Web & Student Utilities",
     description:
-      "Adopted React and Next.js, rebuilt the FCI Student Guide as a full faculty portal, and started documenting the journey publicly as #100DaysOfCode / #MattieTech.",
+      "Launched ProGrade, MattieTech Web Design, and the original FCI Student Guide.",
   },
   {
-    period: "AI era",
-    title: "Building AI-powered applications",
+    period: "Jun to Dec 2026",
+    category: "Engineering",
+    title: "AI, Full-Stack & Civic Platforms",
     description:
-      "Shipped CampusTutor AI to real users and built CodeQuest AI, a 113+ file gamified learning platform — combining AI APIs, payments and 3D interfaces.",
+      "Built CampusTutor AI, CUSTECH FCI v2, Osara Marketplace, ORYQEN, CodeQuest AI, and Okene HealthConnect.",
   },
   {
-    period: "Now",
-    title: "Software Engineering @ CUSTECH",
+    period: "Leadership",
+    category: "Leadership",
+    title: "NACOS Exco, Course Rep & Kogi Hackathon",
     description:
-      "100-level Software Engineering student with a 4.88/5.00 CGPA, serving as Course Representative for SWE142, and preparing for internship applications with a growing portfolio.",
+      "Serving as NACOS Publicity & Media Director, Assistant Course Rep, and hackathon participant.",
   },
   {
     period: "Next",
-    title: "Internships & deeper systems work",
+    category: "Engineering",
+    title: "Internships & Production Scale",
     description:
-      "Targeting a software engineering internship, deepening system design fundamentals, and laying groundwork for a long-term interest in cybersecurity.",
+      "Targeting engineering internships while building the Attendance and Digital Transcript systems.",
   },
 ];
 
+export const githubSnapshot = {
+  username: "MattieTech",
+  url: "https://github.com/MattieTech",
+  publicRepos: 14,
+  contributionsLastYear: 409,
+  topLanguages: [
+    { name: "TypeScript", count: 4 },
+    { name: "HTML / CSS / JS", count: 7 },
+    { name: "Python", count: 2 },
+  ],
+  featuredRepos: [
+    {
+      name: "okene-healthconnect",
+      description: "Primary Healthcare Service Delivery System (Next.js 16 + Django 5.2)",
+      language: "TypeScript / Python",
+      url: "https://github.com/MattieTech/okene-healthconnect",
+    },
+    {
+      name: "campustutor-ai",
+      description: "AI study assistant for PDF summaries and flashcards",
+      language: "JavaScript",
+      url: "https://github.com/MattieTech/campustutor-ai",
+    },
+    {
+      name: "custech-marketplace",
+      description: "Verified CUSTECH campus marketplace and housing hub",
+      language: "TypeScript",
+      url: "https://github.com/MattieTech/custech-marketplace",
+    },
+    {
+      name: "oryqen",
+      description: "Online/offline AI platform and tutor (FastAPI + FAISS + Android)",
+      language: "Python",
+      url: "https://github.com/MattieTech/oryqen",
+    },
+  ],
+};
+
+export const services = [
+  {
+    title: "Full-Stack Web Engineering",
+    description: "Next.js, React, TypeScript, Django/Express, and PostgreSQL/Supabase apps.",
+  },
+  {
+    title: "AI & Agentic Building",
+    description: "Gemini integrations, RAG/FAISS retrieval, and structured AI workflows.",
+  },
+  {
+    title: "Campus & Civic Portals",
+    description: "Practical institutional tools built around real operational needs.",
+  },
+];
+
+export const faqs = [
+  {
+    question: "Are you open to internships?",
+    answer: "Yes. Open to software engineering and AI engineering internships alongside 200L studies.",
+  },
+  {
+    question: "Where are you based?",
+    answer: "Osara, Kogi State, Nigeria (UTC+1), comfortable working remotely across time zones.",
+  },
+];
+
+export const followPlatforms = [
+  { label: "GitHub", href: profile.github },
+  { label: "LinkedIn", href: profile.linkedin },
+  { label: "X", href: profile.twitter },
+  { label: "YouTube", href: profile.youtube },
+  { label: "Instagram", href: profile.instagram },
+  { label: "TikTok", href: profile.tiktok },
+];
+
 export const terminalCommands = {
-  whoami: `Matthew Aliu — "MattieTech"
-Software Engineering student, CUSTECH.
-Building full-stack + AI-powered products.
-Learning in public since day one.`,
-  skills: Object.entries(skills)
-    .map(([category, items]) => `${category.padEnd(10)} ${items.join(", ")}`)
-    .join("\n"),
+  whoami: `Matthew Aliu (MattieTech)
+200L Software Engineering @ CUSTECH (4.85/5.00 CGPA)
+Software Engineer / Agentic Engineer / AI Builder
+Director of Publicity & Media, NACOS CUSTECH`,
+  skills: skillCategories
+    .map((c) => `${c.category}:\n  ${c.items.map((i) => i.name).join(", ")}`)
+    .join("\n\n"),
   education: `${education.program}
 ${education.school}
-${education.campus}
-Level: ${education.level}   CGPA: ${education.cgpa}
-Role: ${education.role}`,
+Level: ${education.level} | CGPA: ${education.cgpa} (${education.standing})`,
+  experience: `PREVIOUS:
+- Airtel Telecommunications Network: Sales Rep / Merchant (~5 yrs)
+- SmartCash Payment Service Bank (SPB): Financial Services
+
+LEADERSHIP:
+- Director of Publicity & Media, NACOS CUSTECH (First Exco)
+- Assistant Course Representative, Software Engineering
+- Kogi Innovation Hackathon Participant`,
   projects: projects
-    .map((p) => `- ${p.name}: ${p.stack.slice(0, 3).join(", ")}`)
+    .map((p) => `- ${p.name} [${p.status}]: ${p.stack.slice(0, 3).join(", ")}`)
     .join("\n"),
   contact: `email     ${profile.email}
 github    ${profile.github.replace("https://", "")}
 linkedin  ${profile.linkedin.replace("https://", "")}
-status    ${profile.status}`,
-  help: `Available commands:
-  whoami      about me
-  skills      technical skills
-  education   academic background
-  projects    featured work
-  contact     get in touch
-  clear       clear the terminal`,
+whatsapp  ${profile.whatsappNumber}`,
+  help: `Commands: whoami, skills, education, experience, projects, contact, clear`,
 };

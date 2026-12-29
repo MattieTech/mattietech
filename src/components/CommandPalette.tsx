@@ -5,16 +5,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Search, X } from "lucide-react";
 
 const DESTINATIONS = [
-  { id: "about", label: "About", hint: "Background & philosophy" },
-  { id: "skills", label: "Skills", hint: "Technical competencies" },
-  { id: "projects", label: "Projects", hint: "Featured work" },
-  { id: "certificates", label: "Certificates", hint: "Verified credentials" },
+  { id: "about", label: "About & Engagement", hint: "Identity, CUSTECH & current focus" },
+  { id: "skills", label: "Skills & Agentic Stack", hint: "Categorized engineering tools" },
+  { id: "projects", label: "Projects", hint: "Audited repositories & live apps" },
+  { id: "experience", label: "Experience & Leadership", hint: "Airtel, SmartCash, NACOS & Hackathon" },
+  { id: "achievements", label: "Achievements", hint: "4.85 CGPA, leadership & credentials" },
+  { id: "timeline", label: "Professional Timeline", hint: "Milestones & growth" },
+  { id: "opensource", label: "GitHub Activity", hint: "Repositories & contributions" },
+  { id: "resume", label: "Download CV", hint: "Formatted curriculum vitae (PDF)" },
   { id: "terminal", label: "Terminal", hint: "Interactive CLI" },
-  { id: "experience", label: "Journey", hint: "Learning timeline" },
-  { id: "services", label: "Services", hint: "How I can help" },
-  { id: "opensource", label: "Open Source", hint: "GitHub activity" },
-  { id: "faq", label: "FAQ", hint: "Common questions" },
-  { id: "contact", label: "Get in touch", hint: "Direct email & WhatsApp" },
+  { id: "contact", label: "Contact", hint: "Email, WhatsApp & socials" },
 ];
 
 export default function CommandPalette() {
@@ -58,17 +58,17 @@ export default function CommandPalette() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Open search"
-        className="hidden sm:flex items-center gap-2 rounded-full border border-bone-border dark:border-void-border px-3.5 py-2 text-xs text-ink-muted dark:text-paper-muted hover:border-signal btn-hover-effect hover:shadow-sm"
+        className="hidden sm:flex items-center gap-2 rounded-full bg-bone/90 backdrop-blur-md text-espresso border border-espresso/15 px-3.5 py-2 text-xs hover:bg-lime-acid hover:text-olive transition-colors shadow-sm"
       >
-        <Search size={14} />
+        <Search size={13} />
         <span className="font-mono">⌘K</span>
       </button>
       <button
         onClick={() => setOpen(true)}
         aria-label="Open search"
-        className="sm:hidden w-9 h-9 grid place-items-center rounded-full border border-bone-border dark:border-void-border btn-hover-effect hover:border-signal"
+        className="sm:hidden w-12 h-12 grid place-items-center rounded-xl bg-bone/90 text-espresso border border-espresso/15 shadow-sm hover:bg-lime-acid"
       >
-        <Search size={15} />
+        <Search size={16} />
       </button>
 
       <AnimatePresence>
@@ -79,7 +79,7 @@ export default function CommandPalette() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 z-[90] bg-black/90 backdrop-blur-md cursor-pointer"
+              className="fixed inset-0 z-[90] bg-black/85 backdrop-blur-md cursor-pointer"
             />
             <motion.div
               initial={{ opacity: 0, y: -12, scale: 0.98 }}
@@ -89,7 +89,7 @@ export default function CommandPalette() {
               role="dialog"
               aria-modal="true"
               aria-label="Command palette"
-              className="fixed z-[91] top-16 sm:top-24 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full max-w-lg mx-auto rounded-2xl border border-void-border bg-[#0A0B0F] shadow-2xl overflow-hidden"
+              className="fixed z-[91] top-16 sm:top-24 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full max-w-lg mx-auto rounded-2xl border border-olive-border bg-olive text-bone shadow-2xl overflow-hidden"
             >
               <div className="flex items-center gap-3 px-4 py-3.5 border-b border-void-border">
                 <Search size={16} className="text-paper-muted shrink-0" />
@@ -121,7 +121,9 @@ export default function CommandPalette() {
                     onClick={() => go(d.id)}
                     className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-signal/15 hover:pl-5 transition-all cursor-pointer group"
                   >
-                    <span className="text-sm text-paper font-medium group-hover:text-signal transition-colors">{d.label}</span>
+                    <span className="text-sm text-paper font-medium group-hover:text-signal transition-colors">
+                      {d.label}
+                    </span>
                     <span className="text-xs text-paper-muted font-mono">{d.hint}</span>
                   </button>
                 ))}

@@ -2,15 +2,14 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
-import Terminal from "@/components/Terminal";
+import PinnedShowcase from "@/components/PinnedShowcase";
 import Projects from "@/components/Projects";
-import Certificates from "@/components/Certificates";
 import Experience from "@/components/Experience";
-import Services from "@/components/Services";
+import Achievements from "@/components/Achievements";
+import Timeline from "@/components/Timeline";
 import OpenSource from "@/components/OpenSource";
-import Testimonials from "@/components/Testimonials";
-import FollowBuild from "@/components/FollowBuild";
-import FAQ from "@/components/FAQ";
+import ResumeSection from "@/components/ResumeSection";
+import Terminal from "@/components/Terminal";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -22,15 +21,14 @@ export default function Home() {
         <Hero />
         <About />
         <Skills />
-        <Terminal />
+        <PinnedShowcase />
         <Projects />
-        <Certificates />
         <Experience />
-        <Services />
+        <Achievements />
+        <Timeline />
         <OpenSource />
-        <Testimonials />
-        <FollowBuild />
-        <FAQ />
+        <ResumeSection />
+        <Terminal />
         <Contact />
       </main>
       <Footer />

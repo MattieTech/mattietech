@@ -6,40 +6,66 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        void: {
-          DEFAULT: "#0A0B0F",
-          raised: "#14161F",
-          border: "#262A38",
-        },
+        // New HSMKRT x Lando Norris Fusion Palette (Zero old blue/indigo)
         bone: {
-          DEFAULT: "#F6F4EF",
+          DEFAULT: "#F0EFEB",
           raised: "#FFFFFF",
-          border: "#DDD7C8",
+          border: "#D4D2C9",
+          muted: "#DFDED9",
+          drawer: "#BCBBB4",
+        },
+        olive: {
+          DEFAULT: "#1E211B",
+          raised: "#282C20",
+          border: "#3A3F32",
+        },
+        espresso: {
+          DEFAULT: "#302C1A",
+          muted: "#635F4D",
+        },
+        lime: {
+          acid: "#D2FF00",
+          dim: "#B4DB00",
+        },
+        blush: {
+          DEFAULT: "#FFABB7",
+          crimson: "#D32254",
+        },
+        marigold: "#FFD955",
+        mint: "#9DD5D6",
+        tangerine: "#EC732E",
+        // Keep semantic aliases mapped cleanly so any untouched utility stays cohesive
+        void: {
+          DEFAULT: "#1E211B",
+          raised: "#282C20",
+          border: "#3A3F32",
         },
         signal: {
-          DEFAULT: "#4F5DFF",
-          dim: "#3A45C4",
-          light: "#7C86FF",
+          DEFAULT: "#D2FF00",
+          dim: "#B4DB00",
+          light: "#E4FF66",
         },
         terminal: {
-          green: "#5FEBA0",
+          green: "#D2FF00",
         },
         ink: {
-          DEFAULT: "#0A0B0F",
-          muted: "#5B5F6B",
+          DEFAULT: "#302C1A",
+          muted: "#635F4D",
         },
         paper: {
-          DEFAULT: "#EDEBE6",
-          muted: "#9A9DA8",
+          DEFAULT: "#F0EFEB",
+          muted: "#A6A89E",
         },
       },
       fontFamily: {
+        caps: ["var(--font-caps)", "Impact", "sans-serif"],
         display: ["var(--font-display)", "sans-serif"],
-        body: ["var(--font-body)", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        body: ["var(--font-body)", "Helvetica Neue", "Arial", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
       },
       maxWidth: {
-        content: "1240px",
+        content: "1320px",
       },
       keyframes: {
         blink: {
@@ -50,10 +76,15 @@ const config: Config = {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
+        marqueeReverse: {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0)" },
+        },
       },
       animation: {
         blink: "blink 1s step-start infinite",
-        marquee: "marquee 30s linear infinite",
+        marquee: "marquee 28s linear infinite",
+        "marquee-reverse": "marqueeReverse 32s linear infinite",
       },
     },
   },

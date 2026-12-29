@@ -3,14 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
-  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-caps: "Six Caps", Impact, "Arial Narrow", sans-serif;
+  --font-display: "Space Grotesk", "Helvetica Neue", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: theme("colors.signal.DEFAULT") transparent;
+  scrollbar-color: #302c1a transparent;
 }
 
 html {
@@ -31,101 +33,93 @@ html {
   }
 }
 
-html, body {
-  overflow-x: hidden;
+html,
+body {
+  overflow-x: clip;
+  background-color: #1e211b;
+  color: #f0efeb;
 }
 
 body {
-  @apply bg-bone text-ink font-body antialiased;
-  transition: background-color 0.35s ease, color 0.35s ease;
-}
-
-html.dark body {
-  @apply bg-void text-paper;
+  @apply font-body antialiased;
 }
 
 ::selection {
-  background: theme("colors.signal.DEFAULT");
-  color: white;
+  background: #d2ff00;
+  color: #1e211b;
 }
 
-/* Focus visibility — accessibility floor */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
+select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid theme("colors.signal.DEFAULT");
+  outline: 2px solid #d2ff00;
   outline-offset: 3px;
   border-radius: 2px;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #1e211b;
 }
 ::-webkit-scrollbar-thumb {
-  background: theme("colors.signal.dim");
+  background: #89877c;
   border-radius: 999px;
 }
 
 .container-content {
-  @apply mx-auto w-full max-w-content px-4 sm:px-6 md:px-10;
+  @apply mx-auto w-full max-w-content px-4 sm:px-6 md:px-10 lg:pr-20;
 }
 
-.eyebrow {
-  @apply font-mono text-xs uppercase tracking-[0.2em] text-signal;
+/* Topographical contour SVG pattern (Lando Norris inspired) */
+.bg-topo-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23d2ff00' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-50 120 C 120 40, 260 220, 440 140 S 620 60, 680 150'/%3E%3Cpath d='M-50 220 C 140 140, 290 320, 460 240 S 620 160, 680 250'/%3E%3Cpath d='M-50 340 C 110 260, 250 430, 430 350 S 600 280, 680 370'/%3E%3Cpath d='M-50 460 C 130 390, 270 530, 470 460 S 610 400, 680 480'/%3E%3Ccircle cx='460' cy='180' r='90'/%3E%3Ccircle cx='460' cy='180' r='145'/%3E%3Ccircle cx='120' cy='460' r='75'/%3E%3Ccircle cx='120' cy='460' r='125'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 600px 600px;
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, currentColor 1px, transparent 1px),
-    linear-gradient(to bottom, currentColor 1px, transparent 1px);
-  background-size: 56px 56px;
+.bg-topo-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23302c1a' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M-50 120 C 120 40, 260 220, 440 140 S 620 60, 680 150'/%3E%3Cpath d='M-50 220 C 140 140, 290 320, 460 240 S 620 160, 680 250'/%3E%3Cpath d='M-50 340 C 110 260, 250 430, 430 350 S 600 280, 680 370'/%3E%3Cpath d='M-50 460 C 130 390, 270 530, 470 460 S 610 400, 680 480'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 600px 600px;
 }
 
-.text-balance {
-  text-wrap: balance;
+/* Tactile card shadow inspired by hsmkrt1996.com */
+.card-tactile {
+  box-shadow: 0 24px 50px -16px rgba(16, 18, 22, 0.24);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+.card-tactile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 32px 64px -18px rgba(16, 18, 22, 0.34);
 }
 
-.card-surface {
-  @apply border border-bone-border bg-bone-raised dark:border-void-border dark:bg-void-raised;
+/* High-voltage Acid Lime CTA (Lando Norris style) */
+.btn-lime {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-lime-acid text-olive font-mono text-xs uppercase tracking-widest font-semibold px-6 py-3.5 transition-all duration-200 hover:bg-white hover:text-olive active:scale-[0.97];
 }
 
-.hover-lift {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-}
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px -10px rgba(79, 93, 255, 0.15);
+.btn-outline-light {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-paper/30 text-paper font-mono text-xs uppercase tracking-widest font-medium px-6 py-3.5 transition-all duration-200 hover:border-lime-acid hover:text-lime-acid active:scale-[0.97];
 }
 
-/* Universal pointer floor for interactive elements */
-button,
-a,
-select,
-input[type="submit"],
-input[type="button"],
-[role="button"] {
-  cursor: pointer;
+.btn-outline-dark {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-espresso/30 text-espresso font-mono text-xs uppercase tracking-widest font-medium px-6 py-3.5 transition-all duration-200 hover:bg-espresso hover:text-bone active:scale-[0.97];
 }
 
-/* Modern Button Hover & Micro-interaction Classes */
+.btn-espresso {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-espresso text-bone font-mono text-xs uppercase tracking-widest font-semibold px-6 py-3.5 transition-all duration-200 hover:bg-blush-crimson hover:text-white active:scale-[0.97];
+}
+
+/* Keep legacy utility classes mapped to new palette for shared subcomponents */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-signal to-sky-400 text-white font-medium shadow-md shadow-signal/20 hover:shadow-lg hover:shadow-signal/35 hover:brightness-110 transition-all duration-200 ease-out cursor-pointer hover:scale-[1.03] active:scale-[0.97] hover:-translate-y-0.5 active:translate-y-0;
+  @apply btn-lime;
 }
-
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border border-bone-border dark:border-void-border px-5 py-3 text-sm font-medium hover:border-signal hover:text-signal hover:bg-signal/5 hover:shadow-md hover:shadow-signal/10 transition-all duration-200 ease-out cursor-pointer hover:scale-[1.03] active:scale-[0.97] hover:-translate-y-0.5 active:translate-y-0;
+  @apply btn-outline-light;
 }
-
 .btn-ghost {
-  @apply inline-flex items-center justify-center gap-1.5 text-sm font-medium text-ink-muted dark:text-paper-muted hover:text-signal dark:hover:text-signal transition-all duration-200 ease-out cursor-pointer hover:scale-[1.02] active:scale-[0.98];
+  @apply inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-paper/75 hover:text-lime-acid transition-colors;
 }
-
-.btn-hover-effect {
-  @apply transition-all duration-200 ease-out cursor-pointer hover:scale-[1.03] active:scale-[0.97] hover:-translate-y-0.5 active:translate-y-0;
-}
-

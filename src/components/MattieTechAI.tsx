@@ -4,7 +4,6 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import {
-  Sparkles,
   X,
   Send,
   Trash2,
@@ -12,9 +11,9 @@ import {
   Check,
   RefreshCw,
   ArrowDownRight,
-  Bot,
   User,
 } from "lucide-react";
+import { RollingChars } from "./MotionPrimitives";
 import {
   profile,
   projects,
@@ -25,7 +24,9 @@ import {
   faqs,
   certificates,
   about,
-  skillLevels,
+  experiences,
+  leadershipRoles,
+  achievements,
 } from "@/lib/data";
 
 type Message = {
@@ -93,23 +94,30 @@ Campus: ${education.campus}
 Program: ${education.program}
 Level: ${education.level}
 CGPA: ${education.cgpa}
-Role: ${education.role} — ${education.roleDetail}
+Role: ${education.role} (${education.roleDetail})
 
-TECHNICAL SKILLS & PROFICIENCY:
+TECHNICAL SKILLS:
 Categories:
 ${Object.entries(skills)
   .map(([cat, list]) => `- ${cat}: ${list.join(", ")}`)
   .join("\n")}
-Top skill levels: ${skillLevels.map((s) => `${s.label} (${s.value}%)`).join(", ")}
+
+EXPERIENCE & LEADERSHIP:
+${[...experiences, ...leadershipRoles]
+  .map((e) => `- ${e.role} @ ${e.organization} (${e.period}): ${e.summary}`)
+  .join("\n")}
+
+ACHIEVEMENTS:
+${achievements.map((a) => `- ${a.title} (${a.metric}): ${a.detail}`).join("\n")}
 
 PROJECTS:
 ${projects
   .map(
     (p) => `
 Name: ${p.name}
-Status/Badge: ${p.badge}
+Status: ${p.status} (${p.category})
 Description: ${p.description}
-Problem solved / Case study: ${p.caseStudy}
+Case study: ${p.caseStudy}
 Tech Stack: ${p.stack.join(", ")}
 ${p.demo ? `Live Demo: ${p.demo}` : ""}
 ${p.github ? `GitHub Repository: ${p.github}` : ""}
@@ -124,7 +132,7 @@ TIMELINE / JOURNEY:
 ${timeline.map((t) => `- [${t.period}] ${t.title}: ${t.description}`).join("\n")}
 
 CERTIFICATIONS:
-${certificates.map((c) => `- ${c.name} (${c.provider}, ${c.status}) — Skills: ${c.skills.join(", ")} | Verification URL: ${c.url}`).join("\n")}
+${certificates.map((c) => `- ${c.name} (${c.provider}, ${c.status}) | Skills: ${c.skills.join(", ")} | Verification URL: ${c.url}`).join("\n")}
 
 FREQUENTLY ASKED QUESTIONS:
 ${faqs.map((f) => `Q: ${f.question}\nA: ${f.answer}`).join("\n")}
@@ -203,7 +211,7 @@ function generateFallbackAIResponse(message: string, historyLength: number): { r
   if (query.includes("campustutor") || query.includes("campus tutor")) {
     const proj = projects.find((p) => p.name === "CampusTutor AI");
     return {
-      response: `**CampusTutor AI** is an AI-powered study platform built by Matthew Aliu.\n\n• **What it does**: Allows students to upload lecture documents and generates clean summaries, explanations, and revision questions in seconds.\n• **Problem it solves**: Helps students condense dense lecture PDFs during exam season.\n• **Tech Stack**: Next.js, Supabase, Google Gemini API, TypeScript, Tailwind CSS.\n• **Live Usage**: 91+ active users, 98+ documents processed, 157+ AI generations.\n\n[Live Demo](${proj?.demo}) | [GitHub Repository](${proj?.github})\n\n[NAVIGATE:#projects]`,
+      response: `**CampusTutor AI** is an AI-powered study platform built by Matthew Aliu.\n\n• **What it does**: Transforms uploaded PDF lecture notes into summaries, explanations, revision questions, and flashcards.\n• **Tech Stack**: Node.js, Express, Supabase, Google Gemini API, HTML5, CSS3, JavaScript.\n\n[Live Demo](${proj?.demo}) | [GitHub Repository](${proj?.github})\n\n[NAVIGATE:#projects]`,
       action: "#projects",
     };
   }
@@ -212,7 +220,7 @@ function generateFallbackAIResponse(message: string, historyLength: number): { r
   if (query.includes("codequest") || query.includes("code quest")) {
     const proj = projects.find((p) => p.name === "CodeQuest AI");
     return {
-      response: `**CodeQuest AI** is Matthew's flagship project — a gamified coding education platform.\n\n• **What it does**: Features an in-browser Monaco editor, AI-generated coding challenges, 3D reward scenes, and integrated payments.\n• **Tech Stack**: Next.js 15, Express, Supabase, Gemini API, Monaco Editor, React Three Fiber, Stripe/Paystack.\n\n[GitHub Repository](${proj?.github})\n\n[NAVIGATE:#projects]`,
+      response: `**CodeQuest AI** is a gamified coding education platform in development by Matthew Aliu.\n\n• **What it does**: Features a split-layout Monaco code editor, Gemini AI tutor sidebar, XP/streak progression, and 3D hero visuals.\n• **Tech Stack**: Next.js 15, React 19, TypeScript, Express, Supabase, Gemini API, Monaco Editor.\n\n[GitHub Repository](${proj?.github})\n\n[NAVIGATE:#projects]`,
       action: "#projects",
     };
   }
@@ -220,7 +228,7 @@ function generateFallbackAIResponse(message: string, historyLength: number): { r
   // Projects Overview
   if (query.includes("project") || query.includes("built") || query.includes("work") || query.includes("portfolio")) {
     return {
-      response: `Matthew has built several real-world products:\n\n1. **CampusTutor AI**: AI lecture document study tool for Nigerian uni students.\n2. **CodeQuest AI**: 113-file gamified coding platform with Monaco editor & 3D scenes.\n3. **FCI Student Guide**: Academic portal for CUSTECH Faculty of Computing & Informatics.\n4. **ProGrade**: Academic GPA/CGPA calculator tool.\n5. **MattieTech Portfolio**: This production Next.js portfolio.\n\n[NAVIGATE:#projects]`,
+      response: `Matthew has built and audited several real-world projects across GitHub:\n\n1. **Okene HealthConnect**: Primary Healthcare Service Delivery System (Next.js 16 + Django 5.2).\n2. **CampusTutor AI**: AI PDF study assistant & flashcard generator.\n3. **Osara Marketplace**: Verified CUSTECH campus marketplace & housing hub.\n4. **CUSTECH FCI Portal**: Faculty portal with CBT, AI Tutor & CGPA calculator.\n5. **ORYQEN** & **CodeQuest AI**: AI & agentic education platforms.\n6. **ProGrade** & **FCI Student Guide**: Shipped student utilities.\n\n[NAVIGATE:#projects]`,
       action: "#projects",
     };
   }
@@ -228,7 +236,7 @@ function generateFallbackAIResponse(message: string, historyLength: number): { r
   // Skills & Tech Stack
   if (query.includes("skill") || query.includes("tech stack") || query.includes("react") || query.includes("next") || query.includes("node")) {
     return {
-      response: `Matthew's core tech stack includes:\n\n• **Frontend**: React, Next.js 15, TypeScript, Tailwind CSS, HTML/CSS, Framer Motion\n• **Backend**: Node.js, Express, REST APIs, Supabase\n• **Database**: PostgreSQL, Supabase, MongoDB\n• **AI**: Google Gemini API, AI Web Apps, AI Chatbots\n• **Tools**: Git, GitHub, Vercel, Firebase, VS Code, Figma\n\n[NAVIGATE:#skills]`,
+      response: `Matthew's core stack spans:\n\n• **Programming & Web**: Python, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS, Node.js/Express, Django & DRF\n• **Databases & Backend**: PostgreSQL, Supabase, SQLite, Auth/RBAC, REST APIs\n• **AI & Agentic Engineering**: Agentic coding workflows, Prompt Engineering, Gemini API, RAG/FAISS\n• **Tools**: Git, GitHub, Vercel, Google Antigravity, GitHub Copilot, Claude Code, Canva\n\n[NAVIGATE:#skills]`,
       action: "#skills",
     };
   }
@@ -236,8 +244,8 @@ function generateFallbackAIResponse(message: string, historyLength: number): { r
   // Services & Freelance
   if (query.includes("service") || query.includes("freelance") || query.includes("hire") || query.includes("build a website")) {
     return {
-      response: `Yes! Matthew is available for freelance projects, custom web development, and internships. Services include:\n\n• Custom Landing Pages & Business Websites\n• Full-Stack Web Applications (React / Next.js / Node.js)\n• AI Integrations & Custom Chatbots\n• Student & Academic Portals\n\n[NAVIGATE:#services]`,
-      action: "#services",
+      response: `Yes! Matthew is open to internships, AI engineering opportunities, and collaborative projects. Focus areas include:\n\n• Full-Stack Web Engineering (Next.js / React / Django / Express)\n• AI & Agentic Application Building\n• Campus & Institutional Portals\n\n[NAVIGATE:#contact]`,
+      action: "#contact",
     };
   }
 
@@ -249,10 +257,10 @@ function generateFallbackAIResponse(message: string, historyLength: number): { r
     };
   }
 
-  // Education / About
-  if (query.includes("who is matthew") || query.includes("about") || query.includes("education") || query.includes("cgpa")) {
+  // Education / About / Experience
+  if (query.includes("who is matthew") || query.includes("about") || query.includes("education") || query.includes("cgpa") || query.includes("airtel") || query.includes("nacos")) {
     return {
-      response: `Matthew Aliu is a **100 Level Software Engineering student** at **Confluence University of Science and Technology (CUSTECH)** with a **4.88 / 5.00 CGPA**.\n\nHe serves as Course Representative for SWE142 and builds full-stack web and AI applications.\n\n[NAVIGATE:#about]`,
+      response: `Matthew Aliu (MattieTech) is a **200-Level Software Engineering student** at **Confluence University of Science and Technology (CUSTECH)** with a **4.85 / 5.00 CGPA** (First Class Honours track).\n\nHe serves as **Director of Publicity & Media (NACOS CUSTECH Chapter, First Exco)** and **Assistant Course Representative**, participated in the **Kogi Innovation Hackathon**, and previously gained ~5 years of customer-facing experience with **Airtel Telecommunications Network** and **SmartCash Payment Service Bank (SPB)**.\n\n[NAVIGATE:#about]`,
       action: "#about",
     };
   }
@@ -264,6 +272,7 @@ function generateFallbackAIResponse(message: string, historyLength: number): { r
 
 export default function MattieTechAI() {
   const [isOpen, setIsOpen] = useState(false);
+  const [triggerHovered, setTriggerHovered] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -561,82 +570,81 @@ export default function MattieTechAI() {
 
   return (
     <>
-      {/* Floating Trigger Button */}
+      {/* Floating Trigger Button — Lando Carbon-Olive x Acid-Lime with Custom Animated Signal Icon */}
       <AnimatePresence>
         {!isOpen && (
           <motion.button
-            initial={{ scale: 0.8, opacity: 0, y: 20 }}
+            initial={{ scale: 0.85, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.8, opacity: 0, y: 20 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            exit={{ scale: 0.85, opacity: 0, y: 20 }}
+            onMouseEnter={() => setTriggerHovered(true)}
+            onMouseLeave={() => setTriggerHovered(false)}
             onClick={() => setIsOpen(true)}
             aria-label="Open MattieTech AI Assistant"
-            className="fixed bottom-6 right-4 sm:right-7 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full card-surface border border-signal/40 text-paper shadow-[0_0_25px_rgba(79,93,255,0.3)] hover:border-signal transition-all cursor-pointer backdrop-blur-xl bg-void-raised/90 group"
+            data-cursor="CHAT"
+            className="fixed bottom-6 right-4 sm:right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-[8px] bg-olive text-bone border border-lime-acid/70 shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:bg-lime-acid hover:text-olive transition-colors duration-300 cursor-pointer"
           >
-            <div className="relative grid place-items-center">
-              <Sparkles className="w-5 h-5 text-signal group-hover:rotate-12 transition-transform" />
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-terminal-green animate-pulse" />
-            </div>
-            <span className="font-display text-sm font-semibold tracking-wide text-paper group-hover:text-signal transition-colors hidden xs:inline">
-              MattieTech AI
+            <AnimatedAIIcon active={triggerHovered} />
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] font-bold hidden xs:inline">
+              <RollingChars text="MATTIETECH AI" active={triggerHovered} />
             </span>
           </motion.button>
         )}
       </AnimatePresence>
 
-      {/* Floating Chat Modal Panel */}
+      {/* Telemetry AI Console Panel (Matches Carbon-Olive x Acid-Lime x Bone Design System) */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            initial={{ opacity: 0, y: 28, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.95 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-7 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[82vh] max-h-[620px] flex flex-col rounded-2xl border border-void-border bg-void-raised/95 backdrop-blur-2xl shadow-2xl text-paper overflow-hidden"
+            exit={{ opacity: 0, y: 28, scale: 0.96 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[95] w-[calc(100vw-2rem)] sm:w-[410px] h-[82vh] max-h-[620px] flex flex-col rounded-[14px] border border-lime-acid/40 bg-olive shadow-[0_30px_90px_rgba(0,0,0,0.65)] text-bone overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3.5 border-b border-void-border bg-void/80">
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-paper/15 bg-[#151813]">
               <div className="flex items-center gap-3">
-                <div className="relative w-9 h-9 rounded-xl bg-signal/20 border border-signal/40 grid place-items-center text-signal">
-                  <Bot size={20} />
-                  <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-terminal-green border-2 border-void-raised" />
+                <div className="w-9 h-9 rounded-[7px] bg-olive-raised border border-lime-acid/50 grid place-items-center text-lime-acid">
+                  <AnimatedAIIcon active={loading} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-display font-bold text-sm tracking-tight text-paper">
-                      MattieTech AI
+                    <h3 className="font-caps text-3xl leading-none tracking-wide text-white pt-0.5">
+                      MATTIETECH AI
                     </h3>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-terminal-green/15 text-terminal-green border border-terminal-green/30">
-                      ● Online
+                    <span className="text-[9px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded-[4px] bg-lime-acid text-olive font-bold">
+                      LIVE
                     </span>
                   </div>
-                  <p className="text-[11px] text-paper-muted">Your portfolio assistant</p>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-paper-muted">
+                    PORTFOLIO TELEMETRY ASSISTANT
+                  </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1.5">
                 <button
                   onClick={handleClear}
                   title="Clear conversation"
                   aria-label="Clear conversation"
-                  className="p-1.5 rounded-lg text-paper-muted hover:text-paper hover:bg-void-border/50 transition-colors cursor-pointer"
+                  className="p-2 rounded-[6px] text-paper-muted hover:text-lime-acid hover:bg-olive-raised transition-colors cursor-pointer"
                 >
-                  <Trash2 size={16} />
+                  <Trash2 size={15} />
                 </button>
                 <button
                   onClick={() => setIsOpen(false)}
                   title="Close assistant"
                   aria-label="Close assistant"
-                  className="p-1.5 rounded-lg text-paper-muted hover:text-paper hover:bg-void-border/50 transition-colors cursor-pointer"
+                  className="p-2 rounded-[6px] bg-lime-acid text-olive hover:bg-white transition-colors cursor-pointer"
                 >
-                  <X size={18} />
+                  <X size={16} />
                 </button>
               </div>
             </div>
 
             {/* Conversation Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-topo-dark">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -650,20 +658,20 @@ export default function MattieTechAI() {
                     }`}
                   >
                     <div
-                      className={`w-7 h-7 rounded-lg shrink-0 grid place-items-center text-xs mt-0.5 ${
+                      className={`w-7 h-7 rounded-[6px] shrink-0 grid place-items-center text-xs mt-0.5 ${
                         msg.role === "user"
-                          ? "bg-signal text-white"
-                          : "bg-void-border text-signal"
+                          ? "bg-lime-acid text-olive"
+                          : "bg-olive-raised border border-paper/15 text-lime-acid"
                       }`}
                     >
-                      {msg.role === "user" ? <User size={14} /> : <Bot size={14} />}
+                      {msg.role === "user" ? <User size={13} /> : <AnimatedAIIcon small active={false} />}
                     </div>
 
                     <div
-                      className={`p-3.5 rounded-2xl ${
+                      className={`p-3.5 rounded-[10px] ${
                         msg.role === "user"
-                          ? "bg-signal text-white rounded-tr-none"
-                          : "bg-void-border/50 border border-void-border text-paper rounded-tl-none"
+                          ? "bg-lime-acid text-olive font-medium rounded-tr-none"
+                          : "bg-olive-raised border border-paper/15 text-bone rounded-tl-none"
                       }`}
                     >
                       {msg.role === "assistant" ? (
@@ -679,12 +687,12 @@ export default function MattieTechAI() {
                     {msg.role === "assistant" && msg.id !== "welcome-1" && (
                       <button
                         onClick={() => handleCopy(msg.id, msg.content)}
-                        className="hover:text-signal transition-colors inline-flex items-center gap-1 cursor-pointer"
+                        className="hover:text-lime-acid transition-colors inline-flex items-center gap-1 cursor-pointer"
                         title="Copy text"
                       >
                         {copiedId === msg.id ? (
                           <>
-                            <Check size={12} className="text-terminal-green" /> Copied
+                            <Check size={12} className="text-lime-acid" /> Copied
                           </>
                         ) : (
                           <>
@@ -700,29 +708,29 @@ export default function MattieTechAI() {
               {/* Typing Indicator */}
               {loading && (
                 <div className="flex items-start gap-2.5 max-w-[85%]">
-                  <div className="w-7 h-7 rounded-lg bg-void-border text-signal shrink-0 grid place-items-center mt-0.5">
-                    <Bot size={14} />
+                  <div className="w-7 h-7 rounded-[6px] bg-olive-raised border border-paper/15 text-lime-acid shrink-0 grid place-items-center mt-0.5">
+                    <AnimatedAIIcon small active />
                   </div>
-                  <div className="p-3.5 rounded-2xl rounded-tl-none bg-void-border/50 border border-void-border flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-signal animate-bounce [animation-delay:-0.3s]" />
-                    <span className="w-2 h-2 rounded-full bg-signal animate-bounce [animation-delay:-0.15s]" />
-                    <span className="w-2 h-2 rounded-full bg-signal animate-bounce" />
+                  <div className="p-3.5 rounded-[10px] rounded-tl-none bg-olive-raised border border-paper/15 flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-lime-acid animate-bounce [animation-delay:-0.3s]" />
+                    <span className="w-2 h-2 rounded-full bg-lime-acid animate-bounce [animation-delay:-0.15s]" />
+                    <span className="w-2 h-2 rounded-full bg-lime-acid animate-bounce" />
                   </div>
                 </div>
               )}
 
-              {/* Suggested Prompt Pills (Show if 1 message) */}
+              {/* Suggested Prompt Pills */}
               {messages.length === 1 && (
-                <div className="mt-4 pt-2 border-t border-void-border/40">
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-paper-muted mb-2">
-                    Suggested Prompts:
+                <div className="mt-4 pt-3 border-t border-paper/15">
+                  <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-lime-acid mb-2.5">
+                    ・ QUICK QUERIES
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {SUGGESTED_PROMPTS.map((prompt, idx) => (
                       <button
                         key={idx}
                         onClick={() => handlePromptClick(prompt)}
-                        className="px-2.5 py-1.5 rounded-lg bg-void-border/40 hover:bg-signal/20 hover:border-signal/50 border border-void-border text-xs text-paper hover:text-signal font-medium transition-all text-left cursor-pointer hover:scale-105 active:scale-95"
+                        className="px-3 py-1.5 rounded-[6px] bg-olive-raised hover:bg-lime-acid hover:text-olive border border-paper/15 text-[11px] font-mono uppercase tracking-wider text-bone transition-colors text-left cursor-pointer"
                       >
                         {prompt.label}
                       </button>
@@ -735,7 +743,7 @@ export default function MattieTechAI() {
             </div>
 
             {/* Input Bar */}
-            <div className="p-3 border-t border-void-border bg-void/90">
+            <div className="p-3 border-t border-paper/15 bg-[#151813]">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -748,28 +756,28 @@ export default function MattieTechAI() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask MattieTech AI..."
+                  placeholder="Ask about projects, skills, CUSTECH..."
                   maxLength={1000}
                   disabled={loading}
-                  className="flex-1 bg-void-border/40 border border-void-border rounded-xl px-3.5 py-2.5 text-xs text-paper placeholder:text-paper-muted focus:outline-none focus:border-signal transition-colors"
+                  className="flex-1 bg-olive-raised border border-paper/15 rounded-[7px] px-3.5 py-2.5 text-xs text-bone placeholder:text-paper-muted focus:outline-none focus:border-lime-acid transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || loading}
                   aria-label="Send message"
-                  className="p-2.5 rounded-xl bg-signal text-white hover:bg-signal-dim disabled:opacity-40 disabled:cursor-not-allowed transition-all hover:scale-105 active:scale-95 shrink-0 grid place-items-center cursor-pointer hover:shadow-md hover:shadow-signal/30"
+                  className="p-2.5 rounded-[7px] bg-lime-acid text-olive hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0 grid place-items-center cursor-pointer"
                 >
-                  <Send size={16} />
+                  <Send size={15} />
                 </button>
               </form>
 
-              <div className="flex items-center justify-between mt-2 px-1 text-[10px] font-mono text-paper-muted">
-                <span>MattieTech AI Portfolio Assistant</span>
+              <div className="flex items-center justify-between mt-2 px-1 text-[10px] font-mono uppercase tracking-wider text-paper-muted">
+                <span>MATTIETECH TELEMETRY AI</span>
                 {messages.length > 2 && (
                   <button
                     onClick={handleRegenerate}
                     disabled={loading}
-                    className="hover:text-signal transition-colors inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                    className="hover:text-lime-acid transition-colors inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                   >
                     <RefreshCw size={10} /> Regenerate
                   </button>
@@ -780,5 +788,51 @@ export default function MattieTechAI() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+/**
+ * Custom Framer Motion animated orbital telemetry & signal-wave icon
+ * (replaces generic Sparkles icon).
+ */
+function AnimatedAIIcon({ active = false, small = false }: { active?: boolean; small?: boolean }) {
+  const size = small ? "w-4 h-4" : "w-5 h-5";
+  return (
+    <span className={`relative inline-flex items-center justify-center ${size}`} aria-hidden="true">
+      <motion.svg
+        viewBox="0 0 24 24"
+        fill="none"
+        animate={{ rotate: 360 }}
+        transition={{ duration: active ? 2.4 : 8, repeat: Infinity, ease: "linear" }}
+        className="absolute inset-0 w-full h-full"
+      >
+        <circle
+          cx="12"
+          cy="12"
+          r="9.5"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeDasharray="4 3"
+          opacity="0.75"
+        />
+      </motion.svg>
+      <span className="flex items-center gap-[2px]">
+        {[0, 1, 2].map((bar) => (
+          <motion.span
+            key={bar}
+            animate={{
+              scaleY: active ? [0.45, 1.35, 0.55] : [0.5, 1, 0.5],
+            }}
+            transition={{
+              duration: active ? 0.55 : 1.3,
+              repeat: Infinity,
+              delay: bar * 0.16,
+              ease: "easeInOut",
+            }}
+            className="w-[2px] h-2.5 rounded-full bg-current origin-center"
+          />
+        ))}
+      </span>
+    </span>
   );
 }

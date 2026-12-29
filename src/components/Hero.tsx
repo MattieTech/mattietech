@@ -1,136 +1,212 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowRight, ExternalLink } from "lucide-react";
-import AnimatedHeadline from "./AnimatedHeadline";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowDownRight, Github, Linkedin } from "lucide-react";
 import DownloadResumeButton from "./DownloadResumeButton";
-import { profile } from "@/lib/data";
+import HeroCanvas from "./HeroCanvas";
+import { BlockWipeReveal, ElasticDivider, LandoButton } from "./MotionPrimitives";
+import { profile, heroTelemetry } from "@/lib/data";
 
 export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Scroll-driven parallax geometry (hsmkrt1996.com + landonorris.com)
+  const circleTopY = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const circleTopScale = useTransform(scrollYProgress, [0, 1], [1, 1.18]);
+  const circleLeftY = useTransform(scrollYProgress, [0, 1], [0, 110]);
+  const cardY = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-20 md:pt-40 md:pb-24"
+      ref={heroRef}
+      className="relative min-h-[100svh] bg-olive text-bone bg-topo-dark overflow-hidden pt-24 pb-10 sm:pt-28 sm:pb-14 flex flex-col justify-between"
     >
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-grid text-ink/[0.035] dark:text-paper/[0.05]" />
+      {/* 60fps Interactive Flowing Topographical & Liquid Canvas */}
+      <HeroCanvas />
+
+      {/* Parallax Bleeding Geometric Circles */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <motion.div
+          style={{ y: circleTopY, scale: circleTopScale }}
+          className="absolute -top-[18vw] -right-[10vw] w-[62vw] h-[62vw] min-w-[340px] min-h-[340px] rounded-full bg-lime-acid/[0.13] border border-lime-acid/25"
+        />
+        <motion.div
+          style={{ y: circleLeftY }}
+          className="absolute top-[16vh] -left-[14vw] w-[70vw] h-[70vw] min-w-[380px] min-h-[380px] rounded-full bg-olive-raised/75 border border-paper/[0.06]"
+        />
       </div>
 
-      <div className="container-content">
-        <div className="grid md:grid-cols-[1.15fr_0.85fr] gap-10 md:gap-8 items-start">
-          {/* Left: copy */}
+      <div className="container-content relative z-10 my-auto py-6">
+        {/* Micro-spec telemetry strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="grid grid-cols-2 sm:grid-cols-4 gap-3 pb-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-paper-muted"
+        >
           <div>
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="eyebrow mb-6"
-            >
-              {profile.status}
-            </motion.p>
+            <span className="text-lime-acid">・ AUTHOR:</span> MATTHEW ALIU
+          </div>
+          <div>
+            <span className="text-lime-acid">・ ALIAS:</span> MATTIETECH
+          </div>
+          <div>
+            <span className="text-lime-acid">・ BASE:</span> OSARA, NIGERIA
+          </div>
+          <div className="text-lime-acid">● OPEN FOR INTERNSHIPS</div>
+        </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.05 }}
-              className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] text-balance"
-            >
-              Hi, I&apos;m{" "}
-              <span className="text-signal">{profile.name}</span>
-            </motion.h1>
+        <ElasticDivider stroke="rgba(240,239,235,0.16)" className="-my-3" />
 
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-mono text-lg sm:text-2xl lg:text-[1.75rem] leading-[1.3] min-h-[1.5em] mt-3"
-            >
-              <AnimatedHeadline />
-            </motion.div>
+        {/* Monumental Stacked Poster Headline with Lando Block-Wipe Reveals */}
+        <motion.div style={{ y: headlineY }} className="relative py-5 sm:py-8">
+          <h1 className="font-caps uppercase tracking-[-0.01em] leading-[0.86] text-bone">
+            <span className="block text-[20vw] sm:text-[14.5vw] lg:text-[12.2vw] border-b border-paper/15 pb-2">
+              <BlockWipeReveal barColor="#D2FF00" delay={0.1}>
+                FOLIO OF <span className="text-lime-acid">MATTHEW ALIU</span>
+              </BlockWipeReveal>
+            </span>
 
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.18 }}
-              className="mt-6 max-w-lg text-ink-muted dark:text-paper-muted text-base sm:text-lg leading-relaxed"
-            >
-              {profile.title} building full-stack and AI-powered products,
-              based in {profile.location}. I learn in public and ship real
-              things along the way.
-            </motion.p>
+            <span className="flex flex-wrap items-baseline gap-x-4 sm:gap-x-8 border-b border-paper/15 py-2 xl:pr-[275px]">
+              <BlockWipeReveal barColor="#D2FF00" delay={0.22}>
+                <span className="text-[16vw] sm:text-[11.5vw] lg:text-[10vw]">
+                  SOFTWARE ENGINEER
+                </span>
+              </BlockWipeReveal>
+              <BlockWipeReveal barColor="#FFABB7" delay={0.34}>
+                <span className="font-serif italic normal-case text-3xl sm:text-5xl lg:text-6xl text-lime-acid font-normal tracking-normal">
+                  &amp; Agentic AI Builder
+                </span>
+              </BlockWipeReveal>
+            </span>
 
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.24 }}
-              className="mt-4 font-mono text-xs sm:text-sm text-terminal-green"
-            >
-              &quot;{profile.quote}&quot;
-            </motion.p>
+            <span className="flex flex-wrap items-center justify-between gap-4 pt-3">
+              <BlockWipeReveal barColor="#D2FF00" delay={0.44}>
+                <span className="text-[13vw] sm:text-[8.5vw] lg:text-[7.5vw] text-paper/85">
+                  CUSTECH 200L · 4.85 CGPA
+                </span>
+              </BlockWipeReveal>
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper-muted max-w-xs leading-relaxed">
+                ・ FULL-STACK ENGINEERING, AGENTIC WORKFLOWS, REAL EXECUTION.
+              </span>
+            </span>
+          </h1>
 
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4"
-            >
-              <DownloadResumeButton variant="primary" />
-              <div className="flex items-center gap-3">
+          {/* Signature Draggable Blush-Pink Card (hsmkrt1996.com) */}
+          <motion.div
+            style={{ y: cardY }}
+            drag
+            dragConstraints={{ top: -90, left: -160, right: 120, bottom: 90 }}
+            dragElastic={0.2}
+            whileHover={{ rotate: 0, scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            initial={{ opacity: 0, rotate: -7, y: 24 }}
+            animate={{ opacity: 1, rotate: -5, y: 0 }}
+            transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.35 }}
+            data-cursor="DRAG"
+            className="hidden xl:flex flex-col justify-between absolute right-4 top-4 w-[245px] h-[275px] rounded-[14px] bg-blush text-blush-crimson p-5 card-tactile cursor-grab active:cursor-grabbing select-none"
+          >
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="font-body font-bold text-sm uppercase tracking-wider text-white">
+                  ・ ABOUT ME
+                </span>
                 <a
-                  href="#projects"
-                  className="group btn-secondary"
+                  href="#about"
+                  aria-label="Jump to About section"
+                  data-cursor="JUMP"
+                  className="w-7 h-7 rounded-full bg-white text-blush-crimson grid place-items-center hover:bg-lime-acid hover:text-olive transition-colors"
                 >
-                  <ExternalLink size={16} className="transition-transform group-hover:scale-110" />
-                  View Projects
-                </a>
-                <a
-                  href="#contact"
-                  className="group btn-ghost px-2 py-3"
-                >
-                  Contact
-                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                  <ArrowDownRight size={14} />
                 </a>
               </div>
-            </motion.div>
-          </div>
-
-          {/* Right: portrait */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="relative mx-auto w-[70%] sm:w-[55%] md:w-full max-w-[320px] group"
-          >
-            <div className="relative aspect-[1024/1483]">
-              <div className="absolute -inset-6 rounded-[2rem] bg-signal/[0.08] blur-3xl -z-10" />
-              <Image
-                src="/images/portrait.webp"
-                alt="Portrait of Matthew Aliu"
-                fill
-                priority
-                sizes="(min-width: 768px) 28vw, 55vw"
-                className="object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
-              />
-
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                className="pointer-events-none absolute left-1/2 top-[58%] -translate-x-1/2 w-[85%] opacity-0 translate-y-3 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-300 ease-out"
-              >
-                <div className="card-surface rounded-xl px-4 py-3 shadow-xl backdrop-blur-sm">
-                  <p className="font-display font-semibold text-sm leading-tight">
-                    {profile.name}
-                  </p>
-                  <p className="text-xs text-ink-muted dark:text-paper-muted mt-0.5">
-                    {profile.title}
-                  </p>
-                  <p className="text-xs text-signal mt-0.5">Founder • {profile.brand}</p>
-                </div>
-              </motion.div>
+              <p className="mt-4 font-mono text-[10px] uppercase tracking-wider leading-relaxed text-blush-crimson">
+                200L SOFTWARE ENGINEERING · NACOS PUBLICITY DIRECTOR. DRAG OR THROW THIS CARD.
+              </p>
             </div>
 
-
+            <p className="font-caps text-[80px] leading-[0.75] text-blush-crimson -mb-2">
+              MATTIETECH
+            </p>
           </motion.div>
+        </motion.div>
+
+        {/* Action Row */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="mt-5 flex flex-wrap items-center justify-between gap-6"
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <LandoButton label="VIEW PROJECTS" href="#projects" variant="lime" cursorLabel="VIEW" />
+            <div data-cursor="GET CV">
+              <DownloadResumeButton variant="secondary" label="DOWNLOAD CV" />
+            </div>
+            <LandoButton label="CONTACT" href="#contact" variant="outlineLight" cursorLabel="SAY HI" />
+          </div>
+
+          <div className="flex items-center gap-5 font-mono text-xs uppercase tracking-widest text-paper-muted">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="OPEN"
+              className="inline-flex items-center gap-1.5 hover:text-lime-acid transition-colors"
+            >
+              <Github size={14} /> GitHub
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="OPEN"
+              className="inline-flex items-center gap-1.5 hover:text-lime-acid transition-colors"
+            >
+              <Linkedin size={14} /> LinkedIn
+            </a>
+            <a
+              href={profile.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="OPEN"
+              className="hover:text-lime-acid transition-colors"
+            >
+              X ↗
+            </a>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Bottom Verified Telemetry Strip */}
+      <div className="container-content relative z-10 pt-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-5 border-t border-paper/15">
+          {heroTelemetry.map((item, idx) => (
+            <motion.div
+              key={item.label}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.4 + idx * 0.06 }}
+              className="rounded-xl bg-olive-raised/90 border border-paper/10 px-4 py-3"
+            >
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-lime-acid">
+                ・ {item.label}
+              </p>
+              <p className="font-display font-bold text-lg sm:text-xl text-bone mt-0.5">
+                {item.value}
+              </p>
+              <p className="font-mono text-[10px] text-paper-muted mt-0.5 leading-snug">
+                {item.sub}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

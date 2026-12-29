@@ -1,86 +1,117 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
 import { Code2 } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { skills, skillLevels } from "@/lib/data";
+import { MotionCard } from "./MotionPrimitives";
+import { skillCategories } from "@/lib/data";
 
 export default function Skills() {
-  const categories = Object.entries(skills);
-  const half = Math.ceil(skillLevels.length / 2);
-  const columns = [skillLevels.slice(0, half), skillLevels.slice(half)];
+  const [filter, setFilter] = useState<"all" | "active" | "developing">("all");
 
   return (
-    <section id="skills" className="py-24 md:py-32 scroll-mt-20 bg-bone-raised/40 dark:bg-void-raised/30">
+    <section
+      id="skills"
+      className="py-24 md:py-32 scroll-mt-16 bg-olive text-bone bg-topo-dark"
+    >
       <div className="container-content">
         <SectionHeading
           icon={Code2}
           index="02"
-          eyebrow="TECHNICAL COMPETENCIES"
-          title="Where I'm strong, and where I'm actively leveling up."
-          description="Confidence levels below are self-assessed and updated as I ship — not a certification score."
-          align="split"
+          eyebrow="SKILLS & AGENTIC STACK"
+          title="CODE, DATA & AI."
+          description="Active production tools separated from areas I am currently deepening."
+          tone="olive"
         />
 
-        {/* Proficiency bars */}
-        <div className="grid sm:grid-cols-2 gap-x-12 gap-y-7 mb-16">
-          {columns.map((col, ci) => (
-            <div key={ci} className="space-y-7">
-              {col.map((skill, i) => (
-                <motion.div
-                  key={skill.label}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.05 }}
-                >
-                  <div className="flex items-baseline justify-between mb-2">
-                    <p className="text-sm font-medium">{skill.label}</p>
-                    <p className="font-mono text-xs font-semibold text-signal dark:text-sky-400">
-                      {skill.value}%
-                    </p>
-                  </div>
-                  <div className="h-2 rounded-full bg-bone-border/60 dark:bg-void-border overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.value}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.8, delay: i * 0.05, ease: "easeOut" }}
-                      className="h-full rounded-full bg-gradient-to-r from-signal via-sky-400 to-cyan-300 shadow-sm"
-                    />
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          ))}
+        {/* Legend & Filter Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+          <div className="flex items-center gap-6 font-mono text-[11px] uppercase tracking-widest text-paper-muted">
+            <span className="inline-flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-lime-acid" />
+              Actively Using
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full border border-blush bg-blush/20" />
+              Developing / Expanding
+            </span>
+          </div>
+
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 p-1 bg-olive-raised">
+            {(
+              [
+                { id: "all", label: "All" },
+                { id: "active", label: "Active Stack" },
+                { id: "developing", label: "Developing" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setFilter(tab.id)}
+                className={`rounded-full px-4 py-1.5 text-[11px] font-mono uppercase tracking-wider transition-colors ${
+                  filter === tab.id
+                    ? "bg-lime-acid text-olive font-semibold"
+                    : "text-paper-muted hover:text-bone"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Category pill groups */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {categories.map(([category, items], i) => (
-            <motion.div
-              key={category}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: i * 0.05 }}
-              className="card-surface hover-lift rounded-2xl p-6"
-            >
-              <p className="font-mono text-xs uppercase tracking-widest text-signal mb-4">
-                {category}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {items.map((skill) => (
-                  <span
-                    key={skill}
-                    className="text-sm px-3 py-1.5 rounded-full border border-bone-border dark:border-void-border text-ink-muted dark:text-paper-muted"
-                  >
-                    {skill}
+        {/* 4 Meaningful Category Cards */}
+        <div className="grid md:grid-cols-2 gap-6">
+          {skillCategories.map((group, i) => {
+            const visibleItems =
+              filter === "all" ? group.items : group.items.filter((item) => item.tier === filter);
+
+            return (
+              <MotionCard
+                key={group.category}
+                delay={i * 0.06}
+                spotlightColor="rgba(210, 255, 0, 0.14)"
+                tilt={4.5}
+                className="rounded-[14px] bg-olive-raised border border-paper/12 p-6 sm:p-7"
+              >
+                <div className="pb-4 mb-5 border-b border-paper/10 flex items-baseline justify-between gap-4">
+                  <div>
+                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime-acid">
+                      ・ 0{i + 1} // {group.category}
+                    </p>
+                    <p className="text-xs text-paper-muted mt-1">{group.subtitle}</p>
+                  </div>
+                  <span className="font-caps text-3xl text-paper/30 leading-none">
+                    {String(visibleItems.length).padStart(2, "0")}
                   </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {visibleItems.map((skill) => {
+                    const isActive = skill.tier === "active";
+                    return (
+                      <span
+                        key={skill.name}
+                        title={isActive ? "Actively used in projects" : "Currently developing"}
+                        className={`inline-flex items-center gap-2 text-xs sm:text-sm px-3.5 py-1.5 rounded-full border transition-colors ${
+                          isActive
+                            ? "border-paper/20 bg-olive text-bone"
+                            : "border-blush/40 bg-blush/10 text-blush"
+                        }`}
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                            isActive ? "bg-lime-acid" : "bg-blush"
+                          }`}
+                        />
+                        {skill.name}
+                      </span>
+                    );
+                  })}
+                </div>
+              </MotionCard>
+            );
+          })}
         </div>
       </div>
     </section>

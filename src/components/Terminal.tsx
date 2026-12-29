@@ -8,11 +8,11 @@ import { terminalCommands } from "@/lib/data";
 
 type Line = { type: "input" | "output"; text: string };
 
-const QUICK_RUN = ["whoami", "skills", "education", "projects", "contact", "clear"];
+const QUICK_RUN = ["whoami", "skills", "education", "experience", "projects", "contact", "clear"];
 
 export default function Terminal() {
   const [lines, setLines] = useState<Line[]>([
-    { type: "output", text: `Welcome to matthew@mattietech — type "help" to get started.` },
+    { type: "output", text: `matthew@mattietech ready. Type "help" to start.` },
   ]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -78,44 +78,45 @@ export default function Terminal() {
   }
 
   return (
-    <section id="terminal" className="py-24 md:py-32 scroll-mt-20">
+    <section id="terminal" className="py-24 md:py-32 scroll-mt-16 bg-black text-white">
       <div className="container-content">
         <SectionHeading
           icon={TerminalSquare}
-          index="03"
+          index="09"
           eyebrow="DEVELOPER CONSOLE"
-          title="Interactive CLI Terminal"
-          description="Type executable commands below to query developer credentials and portfolio metadata."
+          title="INTERACTIVE CLI TERMINAL."
+          description="Type executable commands below to query credentials, repositories, and experience."
+          tone="black"
         />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5 }}
-          className="rounded-2xl overflow-hidden border border-void-border bg-[#0A0B0F] shadow-2xl"
+          transition={{ duration: 0.45 }}
+          className="rounded-[14px] overflow-hidden border border-neutral-800 bg-[#0B0C0A] shadow-2xl"
         >
-          <div className="flex items-center gap-2 px-4 py-3 bg-[#12141B] border-b border-void-border">
-            <span className="w-3 h-3 rounded-full bg-[#FF5F57]" />
-            <span className="w-3 h-3 rounded-full bg-[#FEBC2E]" />
-            <span className="w-3 h-3 rounded-full bg-[#28C840]" />
-            <span className="ml-3 font-mono text-xs text-paper-muted">matthew@mattietech — zsh</span>
+          <div className="flex items-center gap-2 px-4 py-3 bg-[#151713] border-b border-neutral-800">
+            <span className="w-2.5 h-2.5 rounded-full bg-blush" />
+            <span className="w-2.5 h-2.5 rounded-full bg-marigold" />
+            <span className="w-2.5 h-2.5 rounded-full bg-lime-acid" />
+            <span className="ml-3 font-mono text-xs text-neutral-400">matthew@mattietech / zsh</span>
             <button
               onClick={() => setLines([])}
               aria-label="Clear terminal"
-              className="ml-auto text-paper-muted hover:text-terminal-green transition-all cursor-pointer hover:scale-110 active:scale-95"
+              className="ml-auto text-neutral-400 hover:text-lime-acid transition-colors"
             >
               <Trash2 size={14} />
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 px-5 py-3 border-b border-void-border">
-            <span className="font-mono text-xs text-paper-muted mr-1">Quick run:</span>
+          <div className="flex flex-wrap items-center gap-2 px-5 py-3 border-b border-neutral-800">
+            <span className="font-mono text-xs text-neutral-400 mr-1">Quick run:</span>
             {QUICK_RUN.map((cmd) => (
               <button
                 key={cmd}
                 onClick={() => runQuick(cmd)}
-                className="font-mono text-xs px-2.5 py-1 rounded-md border border-void-border text-paper-muted hover:border-signal hover:text-signal-light hover:bg-signal/10 transition-all cursor-pointer hover:scale-105 active:scale-95"
+                className="font-mono text-xs px-2.5 py-1 rounded-md border border-neutral-800 text-neutral-300 hover:border-lime-acid hover:text-lime-acid transition-colors"
               >
                 {cmd}
               </button>
@@ -129,21 +130,21 @@ export default function Terminal() {
           >
             {lines.map((line, i) =>
               line.type === "input" ? (
-                <div key={i} className="flex gap-2 text-paper">
-                  <span className="text-terminal-green shrink-0">➜</span>
-                  <span className="text-signal-light shrink-0">~$</span>
+                <div key={i} className="flex gap-2 text-white">
+                  <span className="text-lime-acid shrink-0">➜</span>
+                  <span className="text-blush shrink-0">~$</span>
                   <span>{line.text}</span>
                 </div>
               ) : (
-                <pre key={i} className="whitespace-pre-wrap text-paper-muted mb-2 mt-0.5">
+                <pre key={i} className="whitespace-pre-wrap text-neutral-300 mb-2 mt-0.5">
                   {line.text}
                 </pre>
               )
             )}
 
-            <form onSubmit={onSubmit} className="flex gap-2 items-center text-paper mt-1">
-              <span className="text-terminal-green shrink-0">➜</span>
-              <span className="text-signal-light shrink-0">~$</span>
+            <form onSubmit={onSubmit} className="flex gap-2 items-center text-white mt-1">
+              <span className="text-lime-acid shrink-0">➜</span>
+              <span className="text-blush shrink-0">~$</span>
               <input
                 ref={inputRef}
                 value={value}
@@ -152,7 +153,7 @@ export default function Terminal() {
                 autoComplete="off"
                 spellCheck={false}
                 aria-label="Terminal command input"
-                className="flex-1 bg-transparent outline-none placeholder:text-paper-muted/40"
+                className="flex-1 bg-transparent outline-none placeholder:text-neutral-600"
                 placeholder="type a command…"
               />
             </form>

@@ -11,7 +11,6 @@ import {
   AtSign,
   Mail,
   Send,
-  Download,
   MessageCircle,
   CheckCircle2,
   Loader2,
@@ -20,26 +19,26 @@ import {
 } from "lucide-react";
 import DownloadResumeButton from "./DownloadResumeButton";
 import SectionHeading from "./SectionHeading";
+import { CircularWipeBand } from "./MotionPrimitives";
 import { profile } from "@/lib/data";
 
 const socials = [
   { label: "WhatsApp", href: profile.whatsapp, Icon: WhatsAppIcon },
   { label: "GitHub", href: profile.github, Icon: Github },
+  { label: "LinkedIn", href: profile.linkedin, Icon: Linkedin },
   { label: "TikTok", href: profile.tiktok, Icon: TikTokIcon },
   { label: "Instagram", href: profile.instagram, Icon: Instagram },
   { label: "Threads", href: profile.threads, Icon: AtSign },
   { label: "YouTube", href: profile.youtube, Icon: Youtube },
   { label: "Facebook", href: profile.facebook, Icon: Facebook },
-  { label: "LinkedIn", href: profile.linkedin, Icon: Linkedin },
 ];
 
 const SUBJECTS = [
-  "Web development",
-  "AI-powered tool",
-  "Campus / student tool",
-  "E-commerce setup",
-  "Freelance — general",
-  "Internship / job opportunity",
+  "Software engineering internship",
+  "AI / Agentic engineering opportunity",
+  "Full-stack web project",
+  "Hackathon / collaboration",
+  "Campus / student platform",
   "Something else",
 ];
 
@@ -84,71 +83,76 @@ export default function Contact() {
         setStatus("error");
         setErrorMessage(data.message || "Failed to send message. Please try again.");
       }
-    } catch (err: any) {
+    } catch {
       setStatus("error");
-      setErrorMessage("Network error. Please try again or use an alternative contact method below.");
+      setErrorMessage(
+        "Network error. Please try again or reach out directly via email or WhatsApp."
+      );
     }
   }
 
   return (
-    <section id="contact" className="py-24 md:py-32 scroll-mt-20">
+    <CircularWipeBand
+      id="contact"
+      bgClass="bg-blush"
+      className="py-20 md:py-28 scroll-mt-16 bg-black text-espresso"
+    >
       <div className="container-content">
         <SectionHeading
           icon={MessageCircle}
-          index="12"
-          eyebrow="CONTACT"
-          title="Let's build something."
-          description="Open to internships, freelance work and graduate roles — reach out directly or drop a message below."
+          index="10"
+          eyebrow="SAY HI"
+          title="LET'S BUILD SOMETHING REAL."
+          description="Open to software engineering internships, AI roles, and collaborative projects."
+          tone="blush"
         />
 
-        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-12">
-          {/* Direct Contact Cards */}
+        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10">
+          {/* Left: Direct Channels */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5 }}
-            className="space-y-6"
+            transition={{ duration: 0.45 }}
+            className="space-y-5"
           >
-            {/* Email Card */}
-            <div className="card-surface rounded-2xl p-5 border border-bone-border dark:border-void-border">
+            <div className="rounded-[14px] bg-white text-espresso p-5 card-tactile">
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-full bg-signal/10 grid place-items-center text-signal">
-                  <Mail size={20} />
+                <div className="w-10 h-10 rounded-full bg-blush/40 text-blush-crimson grid place-items-center">
+                  <Mail size={18} />
                 </div>
                 <div>
-                  <h4 className="text-xs font-mono uppercase tracking-widest text-ink-muted dark:text-paper-muted">
-                    Direct Email
+                  <h4 className="text-[10px] font-mono uppercase tracking-[0.2em] text-espresso-muted">
+                    DIRECT EMAIL
                   </h4>
                   <a
                     href={`mailto:${profile.email}`}
-                    className="font-display font-semibold text-lg hover:text-signal transition-colors break-all"
+                    className="font-display font-bold text-lg hover:text-blush-crimson transition-colors break-all"
                   >
                     {profile.email}
                   </a>
                 </div>
               </div>
-              <p className="text-xs text-ink-muted dark:text-paper-muted ml-13">
-                Messages sent via the contact form arrive directly in this inbox.
+              <p className="text-xs text-espresso-muted">
+                Form submissions land directly in this inbox with 1-click reply support.
               </p>
             </div>
 
-            {/* WhatsApp Contact Card */}
-            <div className="card-surface rounded-2xl p-5 border border-emerald-500/20 bg-emerald-500/5">
+            <div className="rounded-[14px] bg-olive text-bone p-5 card-tactile">
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-emerald-500/20 grid place-items-center text-emerald-500">
-                    <WhatsAppIcon size={20} />
+                  <div className="w-10 h-10 rounded-full bg-lime-acid text-olive grid place-items-center">
+                    <WhatsAppIcon size={18} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-                      WhatsApp Instant Chat
+                    <h4 className="text-[10px] font-mono uppercase tracking-[0.2em] text-lime-acid">
+                      WHATSAPP INSTANT CHAT
                     </h4>
                     <a
                       href={profile.whatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-display font-semibold text-lg hover:text-emerald-500 transition-colors"
+                      className="font-display font-bold text-lg text-bone hover:text-lime-acid transition-colors"
                     >
                       {profile.whatsappNumber}
                     </a>
@@ -161,29 +165,28 @@ export default function Contact() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-lime-acid text-olive font-mono text-[11px] uppercase tracking-wider font-semibold px-4 py-2 hover:bg-white transition-colors"
                 >
-                  Message on WhatsApp
-                  <ExternalLink size={13} />
+                  Message
+                  <ExternalLink size={12} />
                 </a>
               </div>
             </div>
 
-            {/* Social Links */}
             <div>
-              <h4 className="text-xs font-mono uppercase tracking-widest text-ink-muted dark:text-paper-muted mb-3">
-                Connect on Socials
+              <h4 className="text-[11px] font-mono uppercase tracking-[0.2em] text-blush-crimson font-semibold mb-3">
+                ・ VERIFIED SOCIALS
               </h4>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {socials.map(({ label, href, Icon }) => (
                   <a
                     key={label}
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-hover-effect inline-flex items-center gap-2 rounded-full border border-bone-border dark:border-void-border px-3.5 py-2 text-xs font-medium hover:border-signal hover:text-signal hover:bg-signal/5 hover:shadow-sm"
+                    className="inline-flex items-center gap-2 rounded-full bg-white/85 text-espresso px-3.5 py-2 text-xs font-mono uppercase tracking-wider hover:bg-espresso hover:text-lime-acid transition-colors"
                   >
-                    <Icon size={15} />
+                    <Icon size={14} />
                     {label}
                   </a>
                 ))}
@@ -191,18 +194,18 @@ export default function Contact() {
             </div>
 
             <div className="pt-2">
-              <DownloadResumeButton variant="text" label="Download résumé (PDF)" />
+              <DownloadResumeButton variant="text" label="Download CV (PDF)" />
             </div>
           </motion.div>
 
-          {/* Form */}
+          {/* Right: Crisp White Contact Form */}
           <motion.form
             onSubmit={onSubmit}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="card-surface rounded-2xl p-6 sm:p-8 space-y-5"
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="rounded-[14px] bg-white text-espresso p-6 sm:p-8 card-tactile space-y-5"
           >
             <div className="grid sm:grid-cols-2 gap-5">
               <Field
@@ -223,20 +226,21 @@ export default function Contact() {
             </div>
 
             <div>
-              <label htmlFor="subject" className="text-xs font-mono uppercase tracking-widest text-ink-muted dark:text-paper-muted">
+              <label
+                htmlFor="subject"
+                className="text-[11px] font-mono uppercase tracking-[0.18em] text-espresso-muted"
+              >
                 Subject
               </label>
               <select
                 id="subject"
                 value={form.subject}
                 onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
-                className="mt-2 w-full rounded-lg border border-bone-border dark:border-void-border bg-transparent px-4 py-3 text-sm outline-none focus:border-signal hover:border-signal/60 cursor-pointer transition-colors appearance-none"
+                className="mt-2 w-full rounded-lg border border-espresso/20 bg-bone/50 px-4 py-3 text-sm text-espresso outline-none focus:border-blush-crimson transition-colors cursor-pointer"
               >
-                <option value="" className="bg-bone dark:bg-void">
-                  What's this about?
-                </option>
+                <option value="">What&apos;s this about?</option>
                 {SUBJECTS.map((s) => (
-                  <option key={s} value={s} className="bg-bone dark:bg-void">
+                  <option key={s} value={s}>
                     {s}
                   </option>
                 ))}
@@ -244,7 +248,10 @@ export default function Contact() {
             </div>
 
             <div>
-              <label htmlFor="message" className="text-xs font-mono uppercase tracking-widest text-ink-muted dark:text-paper-muted">
+              <label
+                htmlFor="message"
+                className="text-[11px] font-mono uppercase tracking-[0.18em] text-espresso-muted"
+              >
                 Message
               </label>
               <textarea
@@ -253,41 +260,39 @@ export default function Contact() {
                 rows={5}
                 value={form.message}
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                className="mt-2 w-full rounded-lg border border-bone-border dark:border-void-border bg-transparent px-4 py-3 text-sm outline-none focus:border-signal hover:border-signal/60 transition-colors resize-none"
-                placeholder="Tell me about your project…"
+                className="mt-2 w-full rounded-lg border border-espresso/20 bg-bone/50 px-4 py-3 text-sm text-espresso outline-none focus:border-blush-crimson transition-colors resize-none"
+                placeholder="Tell me about your role, project, or collaboration…"
               />
             </div>
 
             <button
               type="submit"
               disabled={status === "sending"}
-              className="group btn-primary w-full sm:w-auto px-6 py-3.5 text-sm font-semibold disabled:opacity-70"
+              data-cursor="SEND"
+              className="btn-espresso w-full sm:w-auto disabled:opacity-70"
             >
               {status === "sending" ? (
                 <>
-                  <Loader2 size={15} className="animate-spin" />
-                  Sending message...
+                  <Loader2 size={14} className="animate-spin" />
+                  Sending...
                 </>
               ) : (
                 <>
-                  Send message
-                  <Send size={15} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+                  Send Message
+                  <Send size={14} />
                 </>
               )}
             </button>
 
-            {/* Submission Status Feedback */}
             {status === "success" && (
-              <div className="flex items-center gap-2.5 p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-medium">
+              <div className="flex items-center gap-2.5 p-3.5 rounded-lg bg-lime-acid/30 border border-espresso/20 text-espresso text-xs font-medium">
                 <CheckCircle2 size={16} className="shrink-0" />
-                <span>
-                  Message sent! You will get a reply soon.
-                </span>
+                <span>Message sent! I&apos;ll get back to you soon.</span>
               </div>
             )}
 
             {status === "error" && (
-              <div className="flex items-center gap-2.5 p-3.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs font-medium">
+              <div className="flex items-center gap-2.5 p-3.5 rounded-lg bg-blush/30 border border-blush-crimson/40 text-blush-crimson text-xs font-medium">
                 <AlertCircle size={16} className="shrink-0" />
                 <span>{errorMessage}</span>
               </div>
@@ -295,7 +300,7 @@ export default function Contact() {
           </motion.form>
         </div>
       </div>
-    </section>
+    </CircularWipeBand>
   );
 }
 
@@ -316,7 +321,10 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="text-xs font-mono uppercase tracking-widest text-ink-muted dark:text-paper-muted">
+      <label
+        htmlFor={id}
+        className="text-[11px] font-mono uppercase tracking-[0.18em] text-espresso-muted"
+      >
         {label}
       </label>
       <input
@@ -325,7 +333,7 @@ function Field({
         required={required}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-2 w-full rounded-lg border border-bone-border dark:border-void-border bg-transparent px-4 py-3 text-sm outline-none focus:border-signal transition-colors"
+        className="mt-2 w-full rounded-lg border border-espresso/20 bg-bone/50 px-4 py-3 text-sm text-espresso outline-none focus:border-blush-crimson transition-colors"
       />
     </div>
   );

@@ -30,12 +30,13 @@ export default function ScrollToTop() {
           initial={{ opacity: 0, scale: 0.8, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 10 }}
-          transition={{ duration: 0.2 }}
+          whileTap={{ scale: 0.92 }}
+          transition={{ duration: 0.22 }}
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="fixed bottom-6 right-20 sm:right-24 z-40 w-11 h-11 rounded-full card-surface border border-bone-border dark:border-void-border hover:border-signal text-signal shadow-xl hover:scale-110 active:scale-95 transition-all grid place-items-center cursor-pointer backdrop-blur-md"
+          className="fixed bottom-20 right-4 sm:bottom-6 sm:right-52 z-40 w-11 h-11 rounded-[8px] bg-olive text-lime-acid border border-lime-acid/60 hover:bg-lime-acid hover:text-olive shadow-xl transition-colors grid place-items-center cursor-pointer"
         >
-          <ArrowUp size={18} />
+          <ArrowUp size={17} />
         </motion.button>
       )}
     </AnimatePresence>
