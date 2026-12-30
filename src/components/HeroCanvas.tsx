@@ -2,10 +2,22 @@
 
 import { useEffect, useRef } from "react";
 
+type Particle = {
+  x: number;
+  y: number;
+  z: number;
+  vx: number;
+  vy: number;
+  size: number;
+  accent: boolean;
+};
+
 /**
- * 60fps interactive HTML5 Canvas combining:
- * 1) Flowing topographical contour wave lines (landonorris.com)
- * 2) Pointer-reactive organic liquid field & orbiting rings (hsmkrt1996.com)
+ * 60fps Video-Grade Cinema Hero Canvas (ALWAYS ALIVE even when not scrolling):
+ * 1) Continuously flying 3D perspective telemetry terrain grid
+ * 2) Morphing volumetric acid-lime & blush-crimson energy fields
+ * 3) Live 3D depth particle network with dynamic vector connections
+ * 4) Counter-rotating harmonic gyroscopic wireframe rings + sweeping scan beam
  */
 export default function HeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -22,7 +34,21 @@ export default function HeroCanvas() {
     let dpr = 1;
     let rafId = 0;
 
-    const pointer = { x: 0.65, y: 0.42, tx: 0.65, ty: 0.42, vx: 0, vy: 0 };
+    const pointer = { x: 0.65, y: 0.42, tx: 0.65, ty: 0.42 };
+    let particles: Particle[] = [];
+
+    const initParticles = (w: number, h: number) => {
+      const count = w < 640 ? 28 : 54;
+      particles = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        z: 0.4 + Math.random() * 0.9,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: -0.18 - Math.random() * 0.42,
+        size: 1.2 + Math.random() * 2.2,
+        accent: i % 3 !== 0,
+      }));
+    };
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -32,6 +58,7 @@ export default function HeroCanvas() {
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initParticles(width, height);
     };
 
     resize();
@@ -39,106 +66,179 @@ export default function HeroCanvas() {
 
     const onMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / Math.max(1, rect.width);
-      const ny = (e.clientY - rect.top) / Math.max(1, rect.height);
-      pointer.vx = (nx - pointer.tx) * 25;
-      pointer.vy = (ny - pointer.ty) * 25;
-      pointer.tx = Math.max(0, Math.min(1, nx));
-      pointer.ty = Math.max(0, Math.min(1, ny));
+      pointer.tx = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+      pointer.ty = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)));
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
 
     let t = 0;
     const render = () => {
-      t += reduced ? 0 : 0.012;
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
-      pointer.vx *= 0.92;
-      pointer.vy *= 0.92;
+      t += reduced ? 0 : 0.016;
+      pointer.x += (pointer.tx - pointer.x) * 0.055;
+      pointer.y += (pointer.ty - pointer.y) * 0.055;
 
       ctx.clearRect(0, 0, width, height);
 
       const px = pointer.x * width;
       const py = pointer.y * height;
+      const cx = width * 0.5 + (pointer.x - 0.5) * 90;
+      const horizonY = height * 0.56 + (pointer.y - 0.5) * 36;
 
-      // 1. Organic liquid radial aura that morphs smoothly with time + pointer
-      const r1 = Math.max(width, height) * 0.42;
-      const bx1 = width * 0.72 + Math.sin(t * 0.8) * 60 + (px - width * 0.5) * 0.14;
-      const by1 = height * 0.28 + Math.cos(t * 0.65) * 45 + (py - height * 0.5) * 0.14;
-      const grad1 = ctx.createRadialGradient(bx1, by1, 10, bx1, by1, r1);
-      grad1.addColorStop(0, "rgba(210, 255, 0, 0.22)");
-      grad1.addColorStop(0.45, "rgba(210, 255, 0, 0.07)");
-      grad1.addColorStop(1, "rgba(210, 255, 0, 0)");
-      ctx.fillStyle = grad1;
+      // 1. Living Volumetric Energy Pockets (always orbiting & breathing)
+      const r1 = Math.max(width, height) * 0.48;
+      const bx1 = width * 0.76 + Math.sin(t * 0.75) * 95 + (px - width * 0.5) * 0.14;
+      const by1 = height * 0.28 + Math.cos(t * 0.62) * 65 + (py - height * 0.5) * 0.12;
+      const g1 = ctx.createRadialGradient(bx1, by1, 8, bx1, by1, r1);
+      g1.addColorStop(0, "rgba(210, 255, 0, 0.28)");
+      g1.addColorStop(0.4, "rgba(210, 255, 0, 0.09)");
+      g1.addColorStop(1, "rgba(210, 255, 0, 0)");
+      ctx.fillStyle = g1;
       ctx.beginPath();
       ctx.arc(bx1, by1, r1, 0, Math.PI * 2);
       ctx.fill();
 
-      // Secondary warm blush-crimson energy pocket on lower-left
-      const r2 = Math.max(width, height) * 0.36;
-      const bx2 = width * 0.22 + Math.cos(t * 0.7) * 55 - (px - width * 0.5) * 0.08;
-      const by2 = height * 0.76 + Math.sin(t * 0.9) * 40 - (py - height * 0.5) * 0.08;
-      const grad2 = ctx.createRadialGradient(bx2, by2, 10, bx2, by2, r2);
-      grad2.addColorStop(0, "rgba(255, 171, 183, 0.13)");
-      grad2.addColorStop(0.5, "rgba(211, 34, 84, 0.05)");
-      grad2.addColorStop(1, "rgba(211, 34, 84, 0)");
-      ctx.fillStyle = grad2;
+      const r2 = Math.max(width, height) * 0.42;
+      const bx2 = width * 0.18 + Math.cos(t * 0.68) * 80 - (px - width * 0.5) * 0.09;
+      const by2 = height * 0.78 + Math.sin(t * 0.85) * 55;
+      const g2 = ctx.createRadialGradient(bx2, by2, 8, bx2, by2, r2);
+      g2.addColorStop(0, "rgba(255, 171, 183, 0.18)");
+      g2.addColorStop(0.48, "rgba(211, 34, 84, 0.07)");
+      g2.addColorStop(1, "rgba(211, 34, 84, 0)");
+      ctx.fillStyle = g2;
       ctx.beginPath();
       ctx.arc(bx2, by2, r2, 0, Math.PI * 2);
       ctx.fill();
 
-      // 2. Flowing animated topographical contour ribbons reacting to cursor
-      const lineCount = 11;
-      for (let i = 0; i < lineCount; i++) {
-        const yBase = (height / (lineCount + 1)) * (i + 1);
+      // 2. Continuously Flying 3D Perspective Telemetry Floor Grid
+      ctx.save();
+      const gridLinesH = 12;
+      const speedOffset = (t * 0.45) % 1;
+      for (let i = 0; i < gridLinesH; i++) {
+        const depth = (i + speedOffset) / gridLinesH;
+        const eased = depth * depth;
+        const y = horizonY + eased * (height - horizonY + 80);
+        const alpha = Math.min(0.24, eased * 0.28);
+        ctx.strokeStyle = i % 3 === 0 ? `rgba(210, 255, 0, ${alpha})` : `rgba(240, 239, 235, ${alpha * 0.45})`;
+        ctx.lineWidth = 0.8 + eased * 0.9;
         ctx.beginPath();
-        const isAccent = i === 3 || i === 7;
-        ctx.strokeStyle = isAccent
-          ? "rgba(210, 255, 0, 0.14)"
-          : "rgba(240, 239, 235, 0.065)";
-        ctx.lineWidth = isAccent ? 1.2 : 0.85;
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
 
-        const step = 32;
-        for (let x = -step; x <= width + step; x += step) {
-          const distX = x - px;
-          const distY = yBase - py;
-          const dist = Math.sqrt(distX * distX + distY * distY);
-          const pull = Math.max(0, 1 - dist / 340);
-          const wave =
-            Math.sin(x * 0.0042 + t * 1.15 + i * 0.55) * 26 +
-            Math.cos(x * 0.0021 - t * 0.7 + i) * 18;
-          const cursorWarp = pull * pull * (distY > 0 ? 44 : -44);
-          const y = yBase + wave + cursorWarp;
+      const gridLinesV = 14;
+      for (let j = -gridLinesV / 2; j <= gridLinesV / 2; j++) {
+        const spread = j / (gridLinesV / 2);
+        const topX = cx + spread * width * 0.14;
+        const botX = cx + spread * width * 1.15;
+        ctx.strokeStyle = Math.abs(j) % 3 === 0 ? "rgba(210, 255, 0, 0.11)" : "rgba(240, 239, 235, 0.055)";
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(topX, horizonY);
+        ctx.lineTo(botX, height + 20);
+        ctx.stroke();
+      }
+      ctx.restore();
 
-          if (x === -step) ctx.moveTo(x, y);
+      // 3. Flowing Topographic Wave Ribbons (reacting continuously to time + cursor)
+      const waveCount = 8;
+      for (let i = 0; i < waveCount; i++) {
+        const yBase = (height * 0.12) + (i / waveCount) * (height * 0.72);
+        ctx.beginPath();
+        const isLime = i === 2 || i === 5;
+        ctx.strokeStyle = isLime ? "rgba(210, 255, 0, 0.22)" : "rgba(240, 239, 235, 0.08)";
+        ctx.lineWidth = isLime ? 1.35 : 0.85;
+        for (let x = -24; x <= width + 24; x += 28) {
+          const dx = x - px;
+          const dy = yBase - py;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const pull = Math.max(0, 1 - dist / 320);
+          const y =
+            yBase +
+            Math.sin(x * 0.0045 + t * 1.5 + i * 0.7) * 28 +
+            Math.cos(x * 0.0022 - t * 0.95 + i) * 16 +
+            pull * pull * (dy > 0 ? 48 : -48);
+          if (x === -24) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
       }
 
-      // 3. Organic morphing wireframe ring orbiting pointer (Lando helmet-wireframe feel)
+      // 4. Dual Counter-Rotating Morphing Gyroscopic Rings (aerospace/motorsport HUD)
       ctx.save();
       ctx.translate(bx1, by1);
-      ctx.beginPath();
-      const ringPts = 72;
-      const baseR = Math.min(width, height) * 0.24;
-      for (let j = 0; j <= ringPts; j++) {
-        const a = (j / ringPts) * Math.PI * 2;
-        const wobble =
-          Math.sin(a * 3 + t * 1.6) * 16 +
-          Math.cos(a * 5 - t * 1.2) * 9;
-        const rad = baseR + wobble;
-        const rx = Math.cos(a) * rad;
-        const ry = Math.sin(a) * rad;
-        if (j === 0) ctx.moveTo(rx, ry);
-        else ctx.lineTo(rx, ry);
+      const baseR = Math.min(width, height) * 0.23;
+      for (let ring = 0; ring < 2; ring++) {
+        ctx.beginPath();
+        const pts = 72;
+        const dir = ring === 0 ? 1 : -1;
+        const rScale = ring === 0 ? 1 : 0.72;
+        for (let j = 0; j <= pts; j++) {
+          const a = (j / pts) * Math.PI * 2;
+          const wobble =
+            Math.sin(a * 3 + t * 1.9 * dir) * 16 +
+            Math.cos(a * 5 - t * 1.4 * dir) * 8;
+          const rad = baseR * rScale + wobble;
+          const rx = Math.cos(a) * rad;
+          const ry = Math.sin(a) * rad;
+          if (j === 0) ctx.moveTo(rx, ry);
+          else ctx.lineTo(rx, ry);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = ring === 0 ? "rgba(210, 255, 0, 0.32)" : "rgba(255, 171, 183, 0.22)";
+        ctx.lineWidth = ring === 0 ? 1.3 : 1;
+        if (ring === 1) ctx.setLineDash([6, 8]);
+        else ctx.setLineDash([]);
+        ctx.stroke();
       }
-      ctx.closePath();
-      ctx.strokeStyle = "rgba(210, 255, 0, 0.22)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
       ctx.restore();
+
+      // 5. Sweeping Cinematic Telemetry Scan Beam
+      const scanY = ((t * 95) % (height + 180)) - 90;
+      const scanGrad = ctx.createLinearGradient(0, scanY - 45, 0, scanY + 45);
+      scanGrad.addColorStop(0, "rgba(210, 255, 0, 0)");
+      scanGrad.addColorStop(0.5, "rgba(210, 255, 0, 0.08)");
+      scanGrad.addColorStop(1, "rgba(210, 255, 0, 0)");
+      ctx.fillStyle = scanGrad;
+      ctx.fillRect(0, scanY - 45, width, 90);
+
+      // 6. Live 3D Particle Network + Vector Synapses
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (!reduced) {
+          p.x += p.vx * p.z;
+          p.y += p.vy * p.z;
+          if (p.y < -12) {
+            p.y = height + 12;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -12) p.x = width + 12;
+          if (p.x > width + 12) p.x = -12;
+        }
+
+        ctx.fillStyle = p.accent ? "rgba(210, 255, 0, 0.72)" : "rgba(240, 239, 235, 0.45)";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * p.z, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Connect nearby particles into live neural mesh
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 14500) {
+            const alpha = (1 - d2 / 14500) * 0.18;
+            ctx.strokeStyle = `rgba(210, 255, 0, ${alpha})`;
+            ctx.lineWidth = 0.75;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+      }
 
       if (!reduced) {
         rafId = requestAnimationFrame(render);
