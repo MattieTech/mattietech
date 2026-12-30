@@ -133,7 +133,7 @@ export default function Hero() {
                 </BlockWipeReveal>
 
                 {/* Live Cycling Editorial Serif Role Flip (Always Alive When Idle!) */}
-                <span className="relative inline-flex h-[1.25em] overflow-hidden align-baseline">
+                <span className="relative inline-flex text-2xl sm:text-5xl lg:text-6xl h-[1.28em] overflow-hidden align-baseline">
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={CYCLING_ROLES[roleIdx]}
@@ -141,7 +141,7 @@ export default function Hero() {
                       animate={{ y: "0%", opacity: 1, skewY: 0 }}
                       exit={{ y: "-110%", opacity: 0, skewY: -4 }}
                       transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-                      className="font-serif italic normal-case text-2xl sm:text-5xl lg:text-6xl text-lime-acid font-normal tracking-normal inline-block"
+                      className="font-serif italic normal-case leading-[1.18] text-lime-acid font-normal tracking-normal inline-block"
                     >
                       {CYCLING_ROLES[roleIdx]}
                     </motion.span>
