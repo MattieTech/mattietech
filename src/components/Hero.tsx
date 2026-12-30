@@ -154,7 +154,7 @@ export default function Hero() {
 
               <motion.span
                 style={{ x: line2X }}
-                className="flex flex-wrap items-center gap-x-3 sm:gap-x-7 gap-y-1 border-b border-paper/15 py-2.5 xl:pr-[265px] will-change-transform"
+                className="flex flex-col items-start gap-y-1 border-b border-paper/15 py-2.5 xl:pr-[265px] will-change-transform"
               >
                 <BlockWipeReveal barColor="#D2FF00" delay={0.18}>
                   <CinematicTextReveal
@@ -164,8 +164,8 @@ export default function Hero() {
                   />
                 </BlockWipeReveal>
 
-                {/* Live Cycling Editorial Serif Role Flip — Generous Vertical Bounds (Zero Clipping!) */}
-                <span className="relative inline-flex items-center text-[1.65rem] sm:text-5xl lg:text-[3.5rem] leading-[1.3] min-h-[1.45em] py-1 pr-1 overflow-hidden">
+                {/* Live Cycling Editorial Serif Role Flip — Always directly under SOFTWARE ENGINEER (Zero Layout Jump) */}
+                <span className="relative flex w-full items-center text-[1.65rem] sm:text-5xl lg:text-[3.5rem] leading-[1.3] min-h-[1.45em] py-0.5 pr-1 overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={CYCLING_ROLES[roleIdx]}
