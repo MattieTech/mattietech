@@ -5,7 +5,13 @@ import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion"
 import { ArrowDownRight, Github, Linkedin } from "lucide-react";
 import DownloadResumeButton from "./DownloadResumeButton";
 import HeroCanvas from "./HeroCanvas";
-import { BlockWipeReveal, ElasticDivider, LandoButton } from "./MotionPrimitives";
+import {
+  BlockWipeReveal,
+  CinematicTextReveal,
+  ElasticDivider,
+  LandoButton,
+  MotionCard,
+} from "./MotionPrimitives";
 import { profile, heroTelemetry } from "@/lib/data";
 
 const CYCLING_ROLES = [
@@ -57,9 +63,10 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const line1X = useTransform(scrollYProgress, [0, 0.75], ["0%", "-18%"]);
-  const line2X = useTransform(scrollYProgress, [0, 0.75], ["0%", "18%"]);
-  const line3Scale = useTransform(scrollYProgress, [0, 0.75], [1, 1.06]);
+  const line1X = useTransform(scrollYProgress, [0, 0.78], ["0%", isDesktop ? "-18%" : "-10%"]);
+  const line2X = useTransform(scrollYProgress, [0, 0.78], ["0%", isDesktop ? "18%" : "10%"]);
+  const line3Scale = useTransform(scrollYProgress, [0, 0.78], [1, isDesktop ? 1.06 : 1.03]);
+  const line3X = useTransform(scrollYProgress, [0, 0.78], ["0%", isDesktop ? "-6%" : "-4%"]);
   const heroOpacity = useTransform(scrollYProgress, [0.55, 0.96], [1, 0]);
   const heroScale = useTransform(scrollYProgress, [0, 0.85], [1, 1.04]);
   const circleTopScale = useTransform(scrollYProgress, [0, 0.85], [1, 1.9]);
@@ -129,26 +136,32 @@ export default function Hero() {
 
           <ElasticDivider stroke="rgba(210,255,0,0.28)" className="-my-3" />
 
-          {/* Monumental Stacked Poster Headline with Opposing Scroll Split-Curtain */}
+          {/* Monumental Stacked Poster Headline with Opposing Scroll Split-Curtain (Desktop + Mobile) */}
           <div className="relative py-4 sm:py-6">
             <h1 className="font-caps uppercase tracking-[-0.01em] leading-[0.86] text-bone">
               <motion.span
-                style={isDesktop ? { x: line1X } : undefined}
+                style={{ x: line1X }}
                 className="block text-[19vw] sm:text-[14vw] lg:text-[11.5vw] border-b border-paper/15 pb-2 will-change-transform"
               >
-                <BlockWipeReveal barColor="#D2FF00" delay={0.08}>
-                  FOLIO OF <span className="text-lime-acid">MATTHEW ALIU</span>
+                <BlockWipeReveal barColor="#D2FF00" delay={0.05}>
+                  <CinematicTextReveal
+                    text="FOLIO OF"
+                    accentText="MATTHEW ALIU"
+                    delay={0.14}
+                  />
                 </BlockWipeReveal>
               </motion.span>
 
               <motion.span
-                style={isDesktop ? { x: line2X } : undefined}
+                style={{ x: line2X }}
                 className="flex flex-wrap items-center gap-x-3 sm:gap-x-7 gap-y-1 border-b border-paper/15 py-2.5 xl:pr-[265px] will-change-transform"
               >
-                <BlockWipeReveal barColor="#D2FF00" delay={0.2}>
-                  <span className="text-[15.5vw] sm:text-[11vw] lg:text-[9.4vw] leading-[0.86]">
-                    SOFTWARE ENGINEER
-                  </span>
+                <BlockWipeReveal barColor="#D2FF00" delay={0.18}>
+                  <CinematicTextReveal
+                    text="SOFTWARE ENGINEER"
+                    delay={0.28}
+                    className="text-[15.5vw] sm:text-[11vw] lg:text-[9.4vw] leading-[0.86]"
+                  />
                 </BlockWipeReveal>
 
                 {/* Live Cycling Editorial Serif Role Flip — Generous Vertical Bounds (Zero Clipping!) */}
@@ -169,17 +182,24 @@ export default function Hero() {
               </motion.span>
 
               <motion.span
-                style={isDesktop ? { scale: line3Scale } : undefined}
+                style={{ scale: line3Scale, x: line3X }}
                 className="flex flex-wrap items-center justify-between gap-3 pt-3 origin-left will-change-transform"
               >
-                <BlockWipeReveal barColor="#D2FF00" delay={0.35}>
-                  <span className="text-[12vw] sm:text-[8vw] lg:text-[6.8vw] text-paper/90">
-                    CUSTECH 200L · 4.85 CGPA
-                  </span>
+                <BlockWipeReveal barColor="#D2FF00" delay={0.3}>
+                  <CinematicTextReveal
+                    text="CUSTECH 200L · 4.85 CGPA"
+                    delay={0.4}
+                    className="text-[12vw] sm:text-[8vw] lg:text-[6.8vw] text-paper/90"
+                  />
                 </BlockWipeReveal>
-                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-paper-muted max-w-xs leading-relaxed">
+                <motion.span
+                  initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 0.6, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                  className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-paper-muted max-w-xs leading-relaxed"
+                >
                   ・ FULL-STACK ENGINEERING, AGENTIC WORKFLOWS, REAL EXECUTION.
-                </span>
+                </motion.span>
               </motion.span>
             </h1>
 
@@ -275,60 +295,50 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Bottom 4 Lighter Premium Information Cards — Clean Stacking & Zero Mobile Clipping */}
+        {/* Bottom Verified Telemetry Strip — Exact Original Carbon-Olive Palette + Upgraded 3D Motion */}
         <motion.div
           style={isDesktop ? { y: telemetryY, opacity: heroOpacity } : undefined}
           className="container-content relative z-20 mt-8 lg:mt-0 pt-2 will-change-transform"
         >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-5 border-t border-paper/15">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-4 border-t border-paper/15">
             {heroTelemetry.map((item, idx) => (
-              <motion.div
+              <MotionCard
                 key={item.label}
-                initial={{ opacity: 0, y: 20, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "-20px" }}
-                whileHover={{ y: -4, scale: 1.015 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{
-                  duration: 0.45,
-                  delay: idx * 0.06,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="relative min-w-0 overflow-hidden rounded-[12px] bg-[#F5F4EF]/95 backdrop-blur-md border border-white/70 shadow-[0_18px_38px_-14px_rgba(0,0,0,0.45)] px-3.5 py-3.5 sm:px-4 sm:py-4 text-espresso"
+                delay={0.28 + idx * 0.08}
+                tilt={5}
+                spotlightColor="rgba(210, 255, 0, 0.14)"
+                cursorLabel="METRIC"
+                className="group relative overflow-hidden rounded-xl bg-olive-raised/90 border border-paper/10 hover:border-lime-acid/45 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-14px_rgba(210,255,0,0.16)] px-3.5 py-2.5 sm:px-4 sm:py-3"
               >
-                {/* Crisp Acid-Lime Top Accent Strip */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[3px] bg-lime-acid"
-                />
-
-                {/* Subtle Animated Sheen Sweep */}
                 <motion.span
                   aria-hidden="true"
-                  animate={{ x: ["-120%", "240%"] }}
+                  animate={{ x: ["-120%", "220%"] }}
                   transition={{
-                    duration: 3.8,
+                    duration: 3.6,
                     repeat: Infinity,
-                    repeatDelay: 2.6 + idx * 0.9,
+                    repeatDelay: 2.5 + idx * 0.9,
                     ease: "easeInOut",
                   }}
-                  className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                  className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-lime-acid/10 to-transparent"
                 />
-
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-blush-crimson font-bold">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-lime-acid/45 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                />
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-lime-acid">
                   ・ {item.label}
                 </p>
-                <p className="font-display font-bold text-lg sm:text-xl text-espresso mt-1 leading-tight">
+                <p className="font-display font-bold text-base sm:text-xl text-bone mt-0.5">
                   {item.value}
                 </p>
-                <p className="font-mono text-[10px] text-espresso-muted mt-1 leading-snug">
+                <p className="font-mono text-[10px] text-paper-muted mt-0.5 leading-snug">
                   {item.sub}
                 </p>
-              </motion.div>
+              </MotionCard>
             ))}
           </div>
 
-          <div className="mt-5 lg:mt-3 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.26em] text-lime-acid/90">
+          <div className="mt-5 lg:mt-3 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.26em] text-lime-acid/85">
             <motion.span
               animate={{ y: [0, 4, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}

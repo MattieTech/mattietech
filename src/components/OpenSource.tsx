@@ -81,7 +81,7 @@ export default function OpenSource() {
   return (
     <section
       id="opensource"
-      className="py-24 md:py-32 scroll-mt-16 bg-olive text-bone bg-topo-dark"
+      className="py-24 md:py-32 scroll-mt-16 bg-olive text-bone bg-topo-dark overflow-x-clip"
     >
       <div className="container-content">
         <SectionHeading

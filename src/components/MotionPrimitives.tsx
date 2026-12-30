@@ -9,8 +9,60 @@ import {
   useTransform,
   useVelocity,
   useAnimationFrame,
+  useReducedMotion,
   animate,
 } from "framer-motion";
+
+/**
+ * Cinematic staggered word-by-word blur-to-sharp reveal for Hero display typography.
+ * Combines smooth vertical rise, subtle unblur, and crisp cubic-bezier timing.
+ */
+export function CinematicTextReveal({
+  text,
+  accentText,
+  delay = 0,
+  className = "",
+  accentClassName = "text-lime-acid",
+}: {
+  text: string;
+  accentText?: string;
+  delay?: number;
+  className?: string;
+  accentClassName?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+  const baseWords = text.trim().split(/\s+/);
+  const accentWords = accentText ? accentText.trim().split(/\s+/) : [];
+  const allWords = [
+    ...baseWords.map((w) => ({ word: w, accent: false })),
+    ...accentWords.map((w) => ({ word: w, accent: true })),
+  ];
+
+  return (
+    <span className={`inline-flex flex-wrap items-baseline gap-x-[0.22em] ${className}`}>
+      {allWords.map(({ word, accent }, i) => (
+        <span key={`${word}-${i}`} className="inline-block overflow-hidden py-[0.04em] -my-[0.04em]">
+          <motion.span
+            initial={
+              prefersReduced
+                ? { opacity: 1, y: 0, filter: "blur(0px)" }
+                : { opacity: 0, y: "88%", filter: "blur(8px)" }
+            }
+            animate={{ opacity: 1, y: "0%", filter: "blur(0px)" }}
+            transition={{
+              duration: 0.72,
+              delay: delay + i * 0.075,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className={`inline-block will-change-transform ${accent ? accentClassName : ""}`}
+          >
+            {word}
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
 
 /**
  * Lando Norris-inspired solid block-wipe text reveal.
