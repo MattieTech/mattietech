@@ -19,6 +19,16 @@ export default function Hero() {
   const trackRef = useRef<HTMLElement>(null);
   const [roleIdx, setRoleIdx] = useState(0);
   const [timecode, setTimecode] = useState("00:00:00");
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  // Detect lg+ desktop breakpoint so mobile never gets trapped in sticky 100svh clipping
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Live idle video-reel animations: cycling role ticker + ticking cinema timecode
   useEffect(() => {
@@ -41,7 +51,7 @@ export default function Hero() {
     };
   }, []);
 
-  // Sticky 150vh Cinema Scroll-Out Stage (physically splits & zooms the hero like a film title sequence)
+  // Sticky 145vh Cinema Scroll-Out Stage on Desktop (synchronized upward exit so 4 cards never clip)
   const { scrollYProgress } = useScroll({
     target: trackRef,
     offset: ["start start", "end start"],
@@ -49,22 +59,23 @@ export default function Hero() {
 
   const line1X = useTransform(scrollYProgress, [0, 0.75], ["0%", "-18%"]);
   const line2X = useTransform(scrollYProgress, [0, 0.75], ["0%", "18%"]);
-  const line3Scale = useTransform(scrollYProgress, [0, 0.75], [1, 1.08]);
-  const heroOpacity = useTransform(scrollYProgress, [0.45, 0.92], [1, 0]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.85], [1, 1.06]);
-  const circleTopScale = useTransform(scrollYProgress, [0, 0.85], [1, 1.95]);
-  const circleTopY = useTransform(scrollYProgress, [0, 0.85], [0, -160]);
-  const cardY = useTransform(scrollYProgress, [0, 0.8], [0, -180]);
+  const line3Scale = useTransform(scrollYProgress, [0, 0.75], [1, 1.06]);
+  const heroOpacity = useTransform(scrollYProgress, [0.55, 0.96], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.85], [1, 1.04]);
+  const circleTopScale = useTransform(scrollYProgress, [0, 0.85], [1, 1.9]);
+  const circleTopY = useTransform(scrollYProgress, [0, 0.85], [0, -150]);
+  const cardY = useTransform(scrollYProgress, [0, 0.8], [0, -170]);
   const cardRotate = useTransform(scrollYProgress, [0, 0.8], [-5, 16]);
-  const telemetryY = useTransform(scrollYProgress, [0, 0.75], [0, 70]);
+  // Move telemetry cards gently UPWARD on scroll exit so they never collide with #about below
+  const telemetryY = useTransform(scrollYProgress, [0, 0.75], [0, -24]);
 
   return (
     <section
       id="home"
       ref={trackRef}
-      className="relative h-[145vh] bg-olive text-bone"
+      className="relative z-20 min-h-[100svh] lg:h-[145vh] bg-olive text-bone"
     >
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-between pt-20 pb-6 sm:pt-24 sm:pb-10">
+      <div className="relative lg:sticky lg:top-0 min-h-[100svh] lg:h-[100svh] w-full overflow-x-clip lg:overflow-hidden flex flex-col justify-between pt-24 pb-10 sm:pt-28 sm:pb-10 lg:pt-24 lg:pb-8">
         {/* 60fps Always-Alive Video-Grade Canvas (3D flying grid, particles, gyro rings, scan beam) */}
         <HeroCanvas />
 
@@ -77,7 +88,7 @@ export default function Hero() {
         {/* Scroll-Exploding Accent Geometric Ring */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <motion.div
-            style={{ y: circleTopY, scale: circleTopScale }}
+            style={isDesktop ? { y: circleTopY, scale: circleTopScale } : undefined}
             animate={{ rotate: 360 }}
             transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
             className="absolute -top-[18vw] -right-[10vw] w-[58vw] h-[58vw] min-w-[300px] min-h-[300px] rounded-full border border-dashed border-lime-acid/30 bg-lime-acid/[0.06]"
@@ -85,27 +96,35 @@ export default function Hero() {
         </div>
 
         <motion.div
-          style={{ opacity: heroOpacity, scale: heroScale }}
+          style={isDesktop ? { opacity: heroOpacity, scale: heroScale } : undefined}
           className="container-content relative z-10 my-auto py-3 will-change-transform"
         >
-          {/* Top Live Film-Reel Telemetry Strip */}
+          {/* Top Live Film-Reel Telemetry Strip — Centered & Balanced on Desktop + Mobile */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 pb-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-paper-muted"
+            className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 pb-3.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-paper-muted"
           >
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-blush-crimson animate-pulse shrink-0" />
               <span>REC {timecode}</span>
             </div>
+
             <div>
               <span className="text-lime-acid">・ ALIAS:</span> MATTIETECH
             </div>
-            <div className="hidden sm:block">
+
+            <div className="hidden md:block">
               <span className="text-lime-acid">・ BASE:</span> OSARA, NIGERIA
             </div>
-            <div className="text-lime-acid text-right sm:text-left">● OPEN FOR INTERNSHIPS</div>
+
+            <div className="w-full sm:w-auto flex items-center justify-center sm:justify-end">
+              <span className="inline-flex items-center justify-center gap-2 rounded-full border border-lime-acid/45 bg-lime-acid/12 px-3.5 py-1 text-lime-acid font-semibold tracking-[0.16em]">
+                <span className="w-1.5 h-1.5 rounded-full bg-lime-acid animate-pulse" />
+                OPEN FOR INTERNSHIPS
+              </span>
+            </div>
           </motion.div>
 
           <ElasticDivider stroke="rgba(210,255,0,0.28)" className="-my-3" />
@@ -114,8 +133,8 @@ export default function Hero() {
           <div className="relative py-4 sm:py-6">
             <h1 className="font-caps uppercase tracking-[-0.01em] leading-[0.86] text-bone">
               <motion.span
-                style={{ x: line1X }}
-                className="block text-[19vw] sm:text-[14vw] lg:text-[11.8vw] border-b border-paper/15 pb-2 will-change-transform"
+                style={isDesktop ? { x: line1X } : undefined}
+                className="block text-[19vw] sm:text-[14vw] lg:text-[11.5vw] border-b border-paper/15 pb-2 will-change-transform"
               >
                 <BlockWipeReveal barColor="#D2FF00" delay={0.08}>
                   FOLIO OF <span className="text-lime-acid">MATTHEW ALIU</span>
@@ -123,25 +142,25 @@ export default function Hero() {
               </motion.span>
 
               <motion.span
-                style={{ x: line2X }}
-                className="flex flex-wrap items-baseline gap-x-3 sm:gap-x-7 border-b border-paper/15 py-2 xl:pr-[265px] will-change-transform"
+                style={isDesktop ? { x: line2X } : undefined}
+                className="flex flex-wrap items-center gap-x-3 sm:gap-x-7 gap-y-1 border-b border-paper/15 py-2.5 xl:pr-[265px] will-change-transform"
               >
                 <BlockWipeReveal barColor="#D2FF00" delay={0.2}>
-                  <span className="text-[15.5vw] sm:text-[11vw] lg:text-[9.6vw]">
+                  <span className="text-[15.5vw] sm:text-[11vw] lg:text-[9.4vw] leading-[0.86]">
                     SOFTWARE ENGINEER
                   </span>
                 </BlockWipeReveal>
 
-                {/* Live Cycling Editorial Serif Role Flip (Always Alive When Idle!) */}
-                <span className="relative inline-flex text-2xl sm:text-5xl lg:text-6xl h-[1.28em] overflow-hidden align-baseline">
+                {/* Live Cycling Editorial Serif Role Flip — Generous Vertical Bounds (Zero Clipping!) */}
+                <span className="relative inline-flex items-center text-[1.65rem] sm:text-5xl lg:text-[3.5rem] leading-[1.3] min-h-[1.45em] py-1 pr-1 overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={CYCLING_ROLES[roleIdx]}
-                      initial={{ y: "110%", opacity: 0, skewY: 4 }}
+                      initial={{ y: "105%", opacity: 0, skewY: 3 }}
                       animate={{ y: "0%", opacity: 1, skewY: 0 }}
-                      exit={{ y: "-110%", opacity: 0, skewY: -4 }}
+                      exit={{ y: "-105%", opacity: 0, skewY: -3 }}
                       transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-                      className="font-serif italic normal-case leading-[1.18] text-lime-acid font-normal tracking-normal inline-block"
+                      className="font-serif italic normal-case leading-[1.2] pb-[0.08em] text-lime-acid font-normal tracking-normal inline-block whitespace-nowrap"
                     >
                       {CYCLING_ROLES[roleIdx]}
                     </motion.span>
@@ -150,11 +169,11 @@ export default function Hero() {
               </motion.span>
 
               <motion.span
-                style={{ scale: line3Scale }}
-                className="flex flex-wrap items-center justify-between gap-3 pt-2.5 origin-left will-change-transform"
+                style={isDesktop ? { scale: line3Scale } : undefined}
+                className="flex flex-wrap items-center justify-between gap-3 pt-3 origin-left will-change-transform"
               >
                 <BlockWipeReveal barColor="#D2FF00" delay={0.35}>
-                  <span className="text-[12vw] sm:text-[8vw] lg:text-[7vw] text-paper/90">
+                  <span className="text-[12vw] sm:text-[8vw] lg:text-[6.8vw] text-paper/90">
                     CUSTECH 200L · 4.85 CGPA
                   </span>
                 </BlockWipeReveal>
@@ -164,9 +183,9 @@ export default function Hero() {
               </motion.span>
             </h1>
 
-            {/* Signature Levitating + Draggable Blush-Pink Card (Always Breathing on Desktop) */}
+            {/* Signature Levitating + Draggable Blush-Pink Card (Desktop) */}
             <motion.div
-              style={{ y: cardY, rotate: cardRotate }}
+              style={isDesktop ? { y: cardY, rotate: cardRotate } : undefined}
               drag
               dragConstraints={{ top: -90, left: -160, right: 120, bottom: 90 }}
               dragElastic={0.2}
@@ -256,45 +275,60 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Bottom Verified Telemetry Strip + Pulsing Scroll Prompt */}
+        {/* Bottom 4 Lighter Premium Information Cards — Clean Stacking & Zero Mobile Clipping */}
         <motion.div
-          style={{ y: telemetryY, opacity: heroOpacity }}
-          className="container-content relative z-10 pt-3 will-change-transform"
+          style={isDesktop ? { y: telemetryY, opacity: heroOpacity } : undefined}
+          className="container-content relative z-20 mt-8 lg:mt-0 pt-2 will-change-transform"
         >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-4 border-t border-paper/15">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-5 border-t border-paper/15">
             {heroTelemetry.map((item, idx) => (
               <motion.div
                 key={item.label}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.38 + idx * 0.06 }}
-                className="relative overflow-hidden rounded-xl bg-olive-raised/90 border border-paper/10 px-3.5 py-2.5 sm:px-4 sm:py-3"
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-20px" }}
+                whileHover={{ y: -4, scale: 1.015 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="relative min-w-0 overflow-hidden rounded-[12px] bg-[#F5F4EF]/95 backdrop-blur-md border border-white/70 shadow-[0_18px_38px_-14px_rgba(0,0,0,0.45)] px-3.5 py-3.5 sm:px-4 sm:py-4 text-espresso"
               >
+                {/* Crisp Acid-Lime Top Accent Strip */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[3px] bg-lime-acid"
+                />
+
+                {/* Subtle Animated Sheen Sweep */}
                 <motion.span
                   aria-hidden="true"
-                  animate={{ x: ["-120%", "220%"] }}
+                  animate={{ x: ["-120%", "240%"] }}
                   transition={{
-                    duration: 3.6,
+                    duration: 3.8,
                     repeat: Infinity,
-                    repeatDelay: 2.5 + idx * 0.9,
+                    repeatDelay: 2.6 + idx * 0.9,
                     ease: "easeInOut",
                   }}
-                  className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-lime-acid/10 to-transparent"
+                  className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent"
                 />
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-lime-acid">
+
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-blush-crimson font-bold">
                   ・ {item.label}
                 </p>
-                <p className="font-display font-bold text-base sm:text-xl text-bone mt-0.5">
+                <p className="font-display font-bold text-lg sm:text-xl text-espresso mt-1 leading-tight">
                   {item.value}
                 </p>
-                <p className="font-mono text-[10px] text-paper-muted mt-0.5 leading-snug">
+                <p className="font-mono text-[10px] text-espresso-muted mt-1 leading-snug">
                   {item.sub}
                 </p>
               </motion.div>
             ))}
           </div>
 
-          <div className="mt-3 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.26em] text-lime-acid/85">
+          <div className="mt-5 lg:mt-3 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.26em] text-lime-acid/90">
             <motion.span
               animate={{ y: [0, 4, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
